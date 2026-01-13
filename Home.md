@@ -46,5 +46,31 @@ Should look like:
 
 * Logout then log back in
 
+Navigate to Network & Internet --> Advanced Network Settings --> Network Adaptors under Ethernet --> Click "Edit" More adapter options
 
+Should look like before completion: 
+<img width="404" height="459" alt="{0C5B1D18-7B28-474F-9192-9FF61CEC3DA0}" src="https://github.com/user-attachments/assets/b7689067-e8e9-4c4a-921d-071b76ef7f77" />
+
+Select Use the following IP address (to be able to input info):
+
+IP address = 10.0.5.100
+
+Subnet Mask = 255.255.255.0
+
+Default Gateway = 10.0.5.2
+
+Preferred DNS Server = 10.0.5.2 --> Select OK
+
+## fw01 gui configuration on wks01-daniel.scott VM
+* Navigate to https://10.0.5.2 and login using 
+
+Username: admin / Password: pfsense
+
+* Next --> Next --> Hostname: fw01-daniel
+* Domain: daniel.local
+* Primary DNS Server: 8.8.8.8
+* Secondary DNS Server (not needed apparently but stil): 1.1.1.1
+* Time Server Info = Next
+* Configure WAN Interface --> Scroll down to RFC1918 Networks and uncheck it
+* Set Admin WebGUI Password --> Next --> Finish
 
