@@ -45,11 +45,21 @@ Open Account System Settings
 Should look like: 
 <img width="458" height="253" alt="{20F6CE2D-404F-41BA-B206-4221A23A78B5}" src="https://github.com/user-attachments/assets/0b57b81c-6a01-4595-a751-e1c409ad4f66" />
 
-* ##### Open File Explorer --> Right-click on “This PC” --> Click “Properties” --> Click on “Change Settings” --> Click “Change” next to “To rename this computer…” --> Then type: wks01-yourfirstname --> Check “firstname” to your real first name.
-
 
 * Logout then log back in
 
+Adjust your privacy settings by turning everything off when prompted
+
+## To change hostname
+
+***
+
+* ##### Open File Explorer --> Right-click on “This PC” --> Click “Properties” --> Click on “Rename this PC” --> Then type: wks01-daniel
+
+OR
+
+* ##### Settings --> System --> About --> Rename this PC
+***
 
 
 Navigate to Network & Internet --> Advanced Network Settings --> Network Adaptors under Ethernet --> Click "Edit" More adapter options
@@ -67,6 +77,10 @@ Default Gateway = 10.0.5.2
 
 Preferred DNS Server = 10.0.5.2 --> Select OK
 
+When completed: 
+<img width="444" height="503" alt="image" src="https://github.com/user-attachments/assets/9cfff7f3-fbca-40c8-9b57-d55bf10d1291" />
+
+
 ## fw01 gui configuration on wks01-daniel.scott VM
 * Navigate to https://10.0.5.2 and login using 
 
@@ -80,4 +94,9 @@ Username: admin / Password: pfsense
 * Configure WAN Interface --> Input Upstream Gateway --> Scroll down to RFC1918 Networks and uncheck it
 * Set Admin WebGUI Password --> Next --> Finish
 
+
+***
+* Hostname, whoami, ipconfig /all commands: 
+<img width="892" height="694" alt="image" src="https://github.com/user-attachments/assets/d71e0e12-8a4f-4d6c-888a-3a34a2c72626" />
+***
 
