@@ -1,4 +1,4 @@
-## Welcome to the SYS265-System-Admin.-Network-Services-II---Spring-2026 wiki!
+## Welcome to the SYS265 wiki!
 
 ##### Refer to SYS255 Tech Journal: https://github.com/229300/DS--SYS255-Tech-Journal/wiki/SYS255%E2%80%90Lab01
 
@@ -30,6 +30,8 @@ ping -c 1 champlain.edu --> exit to leave shell mode
 
 In Windows Search:
 
+Open Account System Settings
+
 * type lusrmgr.msc
 
 * Under Administrator --> Navigate to New User
@@ -43,8 +45,12 @@ In Windows Search:
 Should look like: 
 <img width="458" height="253" alt="{20F6CE2D-404F-41BA-B206-4221A23A78B5}" src="https://github.com/user-attachments/assets/0b57b81c-6a01-4595-a751-e1c409ad4f66" />
 
+* ##### Open File Explorer --> Right-click on “This PC” --> Click “Properties” --> Click on “Change Settings” --> Click “Change” next to “To rename this computer…” --> Then type: wks01-yourfirstname --> Check “firstname” to your real first name.
+
 
 * Logout then log back in
+
+
 
 Navigate to Network & Internet --> Advanced Network Settings --> Network Adaptors under Ethernet --> Click "Edit" More adapter options
 
