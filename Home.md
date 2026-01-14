@@ -71,6 +71,7 @@ Username: admin / Password: pfsense
 * Primary DNS Server: 8.8.8.8
 * Secondary DNS Server (not needed apparently but stil): 1.1.1.1
 * Time Server Info = Next
-* Configure WAN Interface --> Scroll down to RFC1918 Networks and uncheck it
+* Configure WAN Interface --> Input Upstream Gateway --> Scroll down to RFC1918 Networks and uncheck it
 * Set Admin WebGUI Password --> Next --> Finish
+
 
