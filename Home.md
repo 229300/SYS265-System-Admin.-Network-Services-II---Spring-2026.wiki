@@ -150,4 +150,36 @@ Screenshot of successful champlain.edu load and google.com ping:
 ##### Select 15 in sconfig to access the Powershell command line terminal
 ##### Type: $HOST.UI.RawUI.BackgroundColor = "DarkBlue"
 
+### Teacher note In previous courses, you have relied on the GUI to install AD.  This time, we will use powershell.  On AD01, invoke Powershell and use the CLI to install Active Directory and create a new Forest with a Domain Name of daniel.local
+
+* Select 15 to invoke Powershell
+* 1. First command:
+<img width="1233" height="389" alt="image" src="https://github.com/user-attachments/assets/b89bf9e2-ca3b-44d6-abbc-9a723f52f83a" />
+* Mine during the process of the first command looks like:
+<img width="1095" height="574" alt="image" src="https://github.com/user-attachments/assets/7da183a9-41e9-42a3-96ab-ffd30253438a" />
+* Mine during the success of the first command looks like:
+<img width="1091" height="575" alt="image" src="https://github.com/user-attachments/assets/f5e8ce86-b8e0-4b98-b976-b297a5a39ca8" />
+* 2. <img width="1278" height="445" alt="image" src="https://github.com/user-attachments/assets/c677f668-7089-4c27-9a58-88e58a394631" />
+* Select Yes:<img width="1099" height="491" alt="image" src="https://github.com/user-attachments/assets/fd8afa5a-27df-466a-8c79-0cac76d756ba" />
+* whoami command:
+<img width="613" height="137" alt="image" src="https://github.com/user-attachments/assets/675987b6-87ec-4ec7-a53a-e7920e18c4d7" />
+
+# Configure MGMT VM
+Network adaptor should be created and connected to my LAN
+
+* To get into mgmt01 VM: Fail the password until it prompts you to create your own
+* Password: (IN Phone notes) 
+* Navigate to command prompt / Type cmd in Windows search: 
+* Navigate to sconfig to manually add network info: Type: sconfig
+* Select 8 to change network settings --> Select Index 10 (in this case)
+* Select 1 to set network adaptor address: Type s to set static IP address
+* Enter static IP address: 10.0.5.10
+* Enter subnet mask (Blank=255.255.255.0): 255.255.255.0 (I type it just to be safe)
+* Enter default gateway: 10.0.5.2
+
+* Select 8 to change network settings --> Select Index 10 (in this case)
+* Select 2 to Set DNS Servers: Last time it was 10.0.5.2 so thats what im making it
+* 
+
+
 
