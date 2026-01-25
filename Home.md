@@ -139,9 +139,15 @@ Screenshot of successful champlain.edu load and google.com ping:
 * Select 8 to change network settings --> Select Index 1
 * To set DNS servers select 2
 * Enter the new preferred DNS server: 10.0.5.2
-* 
+* There is no alternative DNS server at this time
 
+* Select 6 to Install updates
+* Select an update category: 1
+* After waiting a bit type: A
+# I waited a while then hit enter / don't know if the enter was necessary to trigger the installation to stop but thats what i did this go around.
 
-
+##### Fun fact: How to change the background like the teacher
+##### Select 15 in sconfig to access the Powershell command line terminal
+##### Type: $HOST.UI.RawUI.BackgroundColor = "DarkBlue"
 
 
