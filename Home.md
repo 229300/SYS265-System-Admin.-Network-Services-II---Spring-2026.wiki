@@ -12,7 +12,7 @@ Where it says- **Enter an option:**
 
 2. Press 1 for naming WAN - vtnet0 and LAN - vtnet1
 
-3. Press 2 --> Press 1 for WAN --> Type WAN IP Address (in this case): 10.0.17.144 --> Subnet Mask: 24
+3. Press 2 --> Press 1 for WAN --> Type WAN IP Address (in this case): 10.0.17.114 --> Subnet Mask: 24
 
 4. Prompted for an IPv4 Upstream gateway address but only for WAN, so (in this case): 10.0.17.2
 
@@ -50,9 +50,10 @@ Should look like:
 
 Adjust your privacy settings by turning everything off when prompted
 
-## To change hostname
 
 ***
+
+## To change hostname
 
 * ##### Open File Explorer --> Right-click on “This PC” --> Click “Properties” --> Click on “Rename this PC” --> Then type: wks01-daniel
 
@@ -91,7 +92,7 @@ Username: admin / Password: pfsense
 * Primary DNS Server: 8.8.8.8
 * Secondary DNS Server (not needed apparently but stil): 1.1.1.1
 * Time Server Info = Next
-* Configure WAN Interface --> Input Upstream Gateway --> Scroll down to RFC1918 Networks and uncheck it
+* Configure WAN Interface --> Input Upstream Gateway --> Scroll down to Block RFC1918 Networks and uncheck it
 * Set Admin WebGUI Password --> Next --> Finish
 
 
@@ -100,3 +101,15 @@ Username: admin / Password: pfsense
 <img width="892" height="694" alt="image" src="https://github.com/user-attachments/assets/d71e0e12-8a4f-4d6c-888a-3a34a2c72626" />
 ***
 
+## If you need to change the fw01 gui configuration --> Login to pfsense --> Username: admin --> Password: I set this earlier --> Select System --> Setup Wizard
+
+
+
+According to teacher: **Your Windows 10 system, WKS01, should be able to ping your LAN's default gateway 10.0.5.2 and resolve and ping google.com**
+
+Success:
+<img width="602" height="534" alt="image" src="https://github.com/user-attachments/assets/0a160bf6-8415-465f-81e5-d1c4f325a6f9" />
+
+Extra commands to limit to one ping: 
+* ping -n 1 10.0.5.2
+* ping -n 1 champlain.edu
