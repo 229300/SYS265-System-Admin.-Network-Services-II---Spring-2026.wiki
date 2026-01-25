@@ -178,7 +178,22 @@ Network adaptor should be created and connected to my LAN
 * Enter default gateway: 10.0.5.2
 
 * Select 8 to change network settings --> Select Index 10 (in this case)
-* Select 2 to Set DNS Servers: Last time it was 10.0.5.2 so thats what im making it
+* Select 2 to Set DNS Servers: It seems my mgmt01 needs to point to my ad01 IP which is 10.0.5.5
+
+Join mgmt01 to daniel.local domain:
+* Go to server manager --> Select Local server --> Select WORKGROUP --> Select Change --> Select Domain and type: daniel.local
+* When prompted for credentials- Username: Administrator --> Password: (In Phone Notes)
+* <img width="1416" height="890" alt="image" src="https://github.com/user-attachments/assets/ac4ca04d-0e83-4329-a5af-9e1dbf390dda" />
+* Restart after joining domain
+* After reboot should look like:
+<img width="1416" height="904" alt="image" src="https://github.com/user-attachments/assets/a91d3249-b085-49ad-84d5-9349f5be7970" />
+
+Adding roles and features:
+* Navigate to Manage --> Select Add Roles and Features --> Next until Features
+* Add the following:
+<img width="985" height="649" alt="image" src="https://github.com/user-attachments/assets/5d8a9461-b377-45c0-9f61-77b89cc63bb5" />
+* Proceed to Install:
+<img width="869" height="621" alt="image" src="https://github.com/user-attachments/assets/229fed45-7355-4867-be81-c6b76d0ca2f5" />
 * 
 
 
