@@ -113,3 +113,35 @@ Success:
 Extra commands to limit to one ping: 
 * ping -n 1 10.0.5.2
 * ping -n 1 champlain.edu
+
+# I had an issue couldn't ping 8.8.8.8 and champlain.edu
+Hopeful fix:
+
+* <img width="1346" height="403" alt="image" src="https://github.com/user-attachments/assets/ad4c3f38-0c45-4f2d-a98a-bf75ed3b4e5e" />
+
+* That's literally all I had to do I can now ping google and champlain
+
+Screenshot of successful champlain.edu load and google.com ping:
+<img width="1416" height="870" alt="image" src="https://github.com/user-attachments/assets/22797f76-3599-421c-bd12-3012b9fd9db7" />
+
+# On ad01
+
+##### Go to Hardware and hookup network device to the LAN
+* Enter the password: Ch@mpl@1n!25
+* Change the password
+* Type the base password --> select Tab to set the new password: (In Phone Notes)
+* Select 8 to change network settings --> Select Index 1
+* To Set network adaptor settings --> Type s to set static IP address
+* Enter static IP address: 10.0.5.5
+* Enter subnet mask (Blank=255.255.255.0): 255.255.255.0 (I type it just to be safe)
+* Enter default gateway: 10.0.5.2
+
+* Select 8 to change network settings --> Select Index 1
+* To set DNS servers select 2
+* Enter the new preferred DNS server: 10.0.5.2
+* 
+
+
+
+
+
