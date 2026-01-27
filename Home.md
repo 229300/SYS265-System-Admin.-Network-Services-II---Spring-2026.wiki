@@ -196,4 +196,4 @@ Adding roles and features:
 <img width="869" height="621" alt="image" src="https://github.com/user-attachments/assets/229fed45-7355-4867-be81-c6b76d0ca2f5" />
 * 
 
-Actice 2
+##### Link to how I finished the rest of the lab: https://github.com/savannahc502/SavC-TechJournal-SYS265/wiki/Lab00-Routing-and-Windows
