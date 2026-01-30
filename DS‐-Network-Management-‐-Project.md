@@ -26,4 +26,8 @@ Windows client: Windows Server (AD DS or management), hostname ad01-daniel, exam
 <img width="1273" height="804" alt="{1C8E3C23-D505-4534-8F2E-4F1CE44AA295}" src="https://github.com/user-attachments/assets/bae86d9e-2ee2-4f7c-96d9-32b49dd10cfe" />
 9. 
 
+# Where i stopped on ai:
+<img width="627" height="839" alt="{B8C25360-E730-4AC8-A59C-5C7D7B1B90CE}" src="https://github.com/user-attachments/assets/c6d326e7-7ec2-4e8e-ab9b-5c01f597d0f0" />
+
+
 
