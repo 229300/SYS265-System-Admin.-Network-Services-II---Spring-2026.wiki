@@ -45,6 +45,41 @@ curl -O https://packages.pandorafms.com/RHEL/9/x86_64/pandorafms_agent_linux-7.0
 
 <img width="1731" height="789" alt="image" src="https://github.com/user-attachments/assets/b856b6b8-bf60-41bd-89af-645ae821d652" />
 
-14. After it installs, continue with:
-* After it installs, continue with:
+14. After it installs, continue with making a backup of the .conf file:
+* sudo cp /etc/pandora/pandora_agent.conf /etc/pandora/pandora_agent.conf.bak
+* sudo nano /etc/pandora/pandora_agent.conf
+
+15. Set the following information:
+* server_ip 10.0.5.11
+* agent_name web01-daniel
+* Should look like: 
+<img width="1359" height="958" alt="image" src="https://github.com/user-attachments/assets/752875d8-4478-4ec1-b083-8a8f2492ba6f" />
+
+16. Now:
+* sudo systemctl enable --now pandora_agent_daemon
+* sudo systemctl status pandora_agent_daemon
+
+# 17. The enable command didn't work: Workaround time-
+18. Check what Pandora packages are installed
+* rpm -qa | grep pandora
+* Displays: 
+<img width="610" height="66" alt="image" src="https://github.com/user-attachments/assets/152220ba-e95b-4262-95a2-9508a9c58dae" />
+
+19. Check for any Pandora services
+* sudo systemctl list-unit-files | grep pandora
+* Displays: 
+<img width="834" height="63" alt="image" src="https://github.com/user-attachments/assets/3dcc0180-adb9-4f50-90eb-256de772baf0" />
+
+20. Start the service using the correct name: **pandora_agent_daemon.service**
+* sudo systemctl start pandora_agent_daemon.service
+* sudo systemctl status pandora_agent_daemon.service
+
+21. Make sure the process is running:
+* ps aux | grep pandora_agent
+* Displays: 
+<img width="1094" height="109" alt="image" src="https://github.com/user-attachments/assets/cdf8a760-d9df-40b4-8233-ff1ba0f59e15" />
+
+22. 
+
+
 
