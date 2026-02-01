@@ -129,7 +129,26 @@ curl -O https://packages.pandorafms.com/RHEL/9/x86_64/pandorafms_agent_linux-7.0
 * In Windows Search type: **services.msc**
 * Looks like: <img width="892" height="656" alt="image" src="https://github.com/user-attachments/assets/c59394b2-2d3f-4694-8b76-276c6a4c4daa" />
 
-36. 
+36. Navigate to http://10.0.5.11/pandora_console/
+* Wait a bit and reload until you see mgmt01-daniel
+
+# 37. The last step didn't work, workaround time-
+38. Navigate to File Explorer --> Desktop --> Locate pandora_agent.conf --> Open with Notepad
+39. Add mgmt01-daniel next to agent_name:
+* Looks like: <img width="1049" height="598" alt="image" src="https://github.com/user-attachments/assets/d67020bb-8d2c-4264-96a4-15a546fb8864" />
+
+40.  Find out how to add the server IP (10.0.5.11)
+* Looks like: <img width="1047" height="600" alt="image" src="https://github.com/user-attachments/assets/c7ed1a36-ed67-40fd-abdf-cd5b0852fc4b" />
+
+41. Save the file and restart the service:
+* <img width="706" height="523" alt="image" src="https://github.com/user-attachments/assets/8160780e-7227-4817-afbf-2cc4ca491d04" />
+
+* Windows Search → services.msc → Pandora FMS Agent → Restart:
+* Looks like: <img width="893" height="658" alt="image" src="https://github.com/user-attachments/assets/cc41021a-19f4-4516-85b6-6c0965626785" />
+
+* Wait 2-5 min → check http://10.0.5.11/pandora_console/ → Agents
+
+
 
 
 
