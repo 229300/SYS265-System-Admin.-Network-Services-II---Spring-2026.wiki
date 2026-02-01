@@ -81,14 +81,55 @@ curl -O https://packages.pandorafms.com/RHEL/9/x86_64/pandorafms_agent_linux-7.0
 
 22. Restart the service then start it again in case:
 * sudo systemctl restart pandora_agent_daemon.service
-
+* sudo systemctl start pandora_agent_daemon.service
 
 23. Wait 5-10 minutes navigate to http://10.0.5.11/pandora_console/
 * Reload (F5) until I see web01-daniel
 * Looks like:
 <img width="1722" height="1079" alt="image" src="https://github.com/user-attachments/assets/afc8950c-8233-474b-a79a-da8b1d1a8528" />
 
-23. 
+23. web01-daniel has been successfully added to the Pandora service
+24. Now it's time to add mgmt01-daniel
+25. Navigate to:
+* https://sourceforge.net/projects/pandora/files/Pandora%20FMS%207.0NG/Windows/
+* Looks like: 
+<img width="807" height="846" alt="image" src="https://github.com/user-attachments/assets/ad134196-68af-4cdb-a27c-f94681160f01" />
+26. Download the latest:
+* pandorafms_agent_windows-7.0NG.x64.exe (or similar)
+* Page looks like:
+<img width="1411" height="885" alt="image" src="https://github.com/user-attachments/assets/7f3c91e4-208b-4e15-86ed-01fd61f7c202" />
+* <img width="778" height="383" alt="image" src="https://github.com/user-attachments/assets/9fd0d9eb-c286-4995-b9d2-028789fb6276" />
+
+27. Before saving to Desktop:
+* Navigate to downloads, press the 3 dots next to it
+* Select Keep
+* <img width="400" height="671" alt="image" src="https://github.com/user-attachments/assets/af1ee565-ef19-4016-94d4-c80490f1efce" />
+
+
+28. Save to Desktop
+* <img width="874" height="504" alt="image" src="https://github.com/user-attachments/assets/be07b8d4-381b-43b4-af4d-a24e3fcb8c69" />
+
+29. Run the Agent as **Administrator**
+* <img width="869" height="658" alt="image" src="https://github.com/user-attachments/assets/48e7ec80-5668-410d-a5c7-b4c9e94b74a3" />
+
+30. Before Install Choose Desktop as Location
+* <img width="554" height="430" alt="image" src="https://github.com/user-attachments/assets/58576a04-abb4-4d51-b01b-1dc274a6f749" />
+
+31. Pandora FMS Agent for Windows Configuration:
+* <img width="554" height="429" alt="image" src="https://github.com/user-attachments/assets/6c8b918d-aed2-496e-9798-e3537d8f4f38" />
+* Leave the Group Password blank
+* Pop-up received: <img width="550" height="431" alt="image" src="https://github.com/user-attachments/assets/01daba58-7493-4c76-9c45-3f6a996f1d73" />
+
+32. Do not enable hardening monitoring or basic security monitoring:
+* <img width="552" height="429" alt="image" src="https://github.com/user-attachments/assets/70a44546-b450-4665-b498-81f51b9d7d4e" />
+
+33. Do NOT change the default Temporal min: 2
+34. Click Finish and run when complete
+35. Make sure Service is running:
+* In Windows Search type: **services.msc**
+* Looks like: <img width="892" height="656" alt="image" src="https://github.com/user-attachments/assets/c59394b2-2d3f-4694-8b76-276c6a4c4daa" />
+
+36. 
 
 
 
