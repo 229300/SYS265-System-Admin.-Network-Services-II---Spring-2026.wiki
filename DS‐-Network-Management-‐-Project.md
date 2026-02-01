@@ -4,7 +4,7 @@ Pandora server: Rocky Linux 9, hostname: nmon01-daniel, IP 10.0.11./24, gateway 
 
 Linux client: Rocky Linux 9, hostname web01-daniel, IP 10.0.5.200/24
 
-Windows client: Windows Server (AD DS or management), hostname ad01-daniel, example IP 10.0.5.5/24
+Windows client: Windows Server (AD DS or management), hostname mgmt01-daniel, IP 10.0.5.5/24
 
 1. sudo dnf update -y
 2. Install basic tools:
@@ -79,7 +79,16 @@ curl -O https://packages.pandorafms.com/RHEL/9/x86_64/pandorafms_agent_linux-7.0
 * Displays: 
 <img width="1094" height="109" alt="image" src="https://github.com/user-attachments/assets/cdf8a760-d9df-40b4-8233-ff1ba0f59e15" />
 
-22. 
+22. Restart the service then start it again in case:
+* sudo systemctl restart pandora_agent_daemon.service
+
+
+23. Wait 5-10 minutes navigate to http://10.0.5.11/pandora_console/
+* Reload (F5) until I see web01-daniel
+* Looks like:
+<img width="1722" height="1079" alt="image" src="https://github.com/user-attachments/assets/afc8950c-8233-474b-a79a-da8b1d1a8528" />
+
+23. 
 
 
 
