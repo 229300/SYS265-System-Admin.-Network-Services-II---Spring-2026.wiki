@@ -4,7 +4,7 @@ Pandora server: Rocky Linux 9, hostname: nmon01-daniel, IP 10.0.11./24, gateway 
 
 Linux client: Rocky Linux 9, hostname web01-daniel, IP 10.0.5.200/24
 
-Windows client: Windows Server (AD DS or management), hostname mgmt01-daniel, IP 10.0.5.5/24
+Windows client: Windows Server (AD DS or management), hostname mgmt01-daniel, IP 10.0.5.10/24
 
 1. sudo dnf update -y
 2. Install basic tools:
