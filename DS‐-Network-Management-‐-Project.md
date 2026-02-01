@@ -148,6 +148,8 @@ curl -O https://packages.pandorafms.com/RHEL/9/x86_64/pandorafms_agent_linux-7.0
 
 * Wait 2-5 min → check http://10.0.5.11/pandora_console/ → Agents
 
+42. 2 VMs successfully shown on Pandora FMS:
+* Looks like: <img width="1413" height="885" alt="image" src="https://github.com/user-attachments/assets/5dc8d9b1-c98d-4e04-806e-d45b1a6f1a75" />
 
 
 
