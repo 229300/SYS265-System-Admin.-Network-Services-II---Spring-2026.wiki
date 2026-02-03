@@ -1,5 +1,3 @@
-
-
 Pandora server: Rocky Linux 9, hostname: nmon01-daniel, IP 10.0.11./24, gateway 10.0.5.2, DNS 10.0.5.5.
 
 Linux client: Rocky Linux 9, hostname web01-daniel, IP 10.0.5.200/24
