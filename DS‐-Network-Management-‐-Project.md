@@ -150,5 +150,5 @@ curl -O https://packages.pandorafms.com/RHEL/9/x86_64/pandorafms_agent_linux-7.0
 * Looks like: <img width="1413" height="885" alt="image" src="https://github.com/user-attachments/assets/5dc8d9b1-c98d-4e04-806e-d45b1a6f1a75" />
 
 
-
+43. AI Research link: https://www.perplexity.ai/search/this-is-the-assignment-if-zabb-4T0FRoKcTt69FZI7PMRmVA
 
