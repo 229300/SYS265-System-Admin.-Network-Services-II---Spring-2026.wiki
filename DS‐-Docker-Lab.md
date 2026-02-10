@@ -97,6 +97,9 @@ But I updated the cloud.cfg
 * Back on mgmt01-daniel --> Powershell --> **ssh daniel@docker01-daniel**
 * Looks like: 
 <img width="244" height="41" alt="image" src="https://github.com/user-attachments/assets/e8885751-80ab-4acc-9767-7173b1b2c491" />
+* 
+<img width="711" height="512" alt="image" src="https://github.com/user-attachments/assets/114ff29e-3ab2-48d7-8177-d41b86f90041" />
+
 
 ### Install Docker
 * sudo apt update
