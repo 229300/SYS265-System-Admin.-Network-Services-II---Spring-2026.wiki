@@ -1,3 +1,4 @@
+AI link help: https://www.perplexity.ai/search/this-is-my-ubuntu-vm-how-do-i-VtkTdTcBS12boqCzuhQu2Q
 53531/tcp
 
 scan for all possible ports
@@ -29,5 +30,72 @@ scan for all possible ports
 ### Configure Network settings with Netplan
 * sudo nano /etc/netplan/00-installer-config.yaml
 * Looks like:
-<img width="1276" height="633" alt="image" src="https://github.com/user-attachments/assets/3ef8c9e4-5a21-4b9e-bc58-76e1e78892d6" />
+<img width="835" height="292" alt="image" src="https://github.com/user-attachments/assets/d6664694-bf31-40b6-be90-b44ea2d0d8b9" />
+
+* sudo netplan apply
+* ip addr to ensure changes:
+<img width="828" height="283" alt="image" src="https://github.com/user-attachments/assets/c5826a45-0d00-4021-8f87-5d80fd3d0c33" />
+
+
+
+### Error from original sudo netplan apply
+* Looks like:
+<img width="1287" height="208" alt="image" src="https://github.com/user-attachments/assets/1cc1c872-b4e1-45cd-989d-c1b86fcf0766" />
+
+* sudo nano /etc/hosts
+* Looks like:
+<img width="758" height="220" alt="image" src="https://github.com/user-attachments/assets/1659082a-ad9d-46e7-b15c-6044676abf2a" />
+
+### Update cloud.cfg to save the new hostname
+* Looks like:
+<img width="777" height="314" alt="image" src="https://github.com/user-attachments/assets/236f10ee-8dc2-42e6-ad5a-cfe0448a5f4e" />
+
+Alternatively, to make the hostname persistent you can use the command:
+* sudo hostnamectl set-hostname my.persistent.hostname 
+
+But I updated the cloud.cfg
+
+### Disable remote root SSH
+* sudo nano /etc/ssh/sshd_config
+* Uncomment and Set PermitRootLogin to no
+* Looks like:
+<img width="805" height="482" alt="image" src="https://github.com/user-attachments/assets/3735d52d-57b1-4de6-b372-941e7bd1da53" />
+
+* sudo systemctl restart ssh
+* sudo systemctl enable ssh
+* sudo systemctl start ssh
+* sudo systemctl status ssh
+* sudo systemctl restart ssh
+* Looks like:
+<img width="932" height="674" alt="image" src="https://github.com/user-attachments/assets/ad8a44ff-d928-416a-b2a3-65390cada205" />
+
+
+
+### Create DNS records for docker01-daniel
+* Go to mgmt01-daniel --> Server Manager --> DNS Manager --> Forward Lookup Zone
+* New 'A' Host:
+<img width="753" height="524" alt="image" src="https://github.com/user-attachments/assets/839c580d-2ed2-4908-8c94-83d558c6a4b0" />
+
+* Reload the Forward and Reverse Lookups show it shows **static**
+
+
+### Join docker01-danielto the domain
+* Back on docker01-daniel VM
+* sudo apt-get update
+* sudo apt install realmd
+* realm discover daniel.local
+* Looks like:
+<img width="806" height="803" alt="image" src="https://github.com/user-attachments/assets/b02aedbd-bb99-4cdd-b432-4fe48dec8478" />
+
+* sudo apt install sssd sssd-tools libnss-sss libpam-sss adcli samba-common-bin oddjob oddjob-mkhomedir packagekit
+* sudo realm join daniel.local
+* realm list
+* Looks like:
+<img width="451" height="307" alt="image" src="https://github.com/user-attachments/assets/e6e3b38a-82e4-46f3-a0f9-a96f7dea89e2" />
+
+### Deliverable 1. Screenshot showing PuTTY or powershell SSH session from mgmt01 (use hostname, not ip address). Elevate to root using sudo -i and within the session, ping champlain.edu.
+* Back on mgmt01-daniel --> Powershell --> **ssh daniel@docker01-daniel**
+* Looks like: 
+<img width="244" height="41" alt="image" src="https://github.com/user-attachments/assets/e8885751-80ab-4acc-9767-7173b1b2c491" />
+
 * 
