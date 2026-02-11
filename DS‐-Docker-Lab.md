@@ -193,7 +193,7 @@ The following command pulls down an Arch Linux based [docker image](https://hub.
 * Listing docker images: 
 <img width="1064" height="107" alt="image" src="https://github.com/user-attachments/assets/21dc7d58-aaf2-4960-aaa9-13ecfc30f8a1" />
 
-# WHERE I STOPPED (DELETE THIS WHEN I START WORKING TOMORROW)
+# WHERE I STOPPED PICK UP BELOW TOMOROOW
 
 ### Docker Arch Linux Container - do the following commands:
 Print out the current version of Ubuntu on docker01
