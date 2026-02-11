@@ -163,6 +163,7 @@ But I updated the cloud.cfg
 <img width="1064" height="554" alt="image" src="https://github.com/user-attachments/assets/87337f72-b77f-4eaa-9425-44d5618b66cb" />
 
 ### Installing Docker Compose
+Link to steps: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-compose-on-ubuntu-20-04
 
 ##### The following command downloads the release and saves the executable to /usr/local/bin/docker-compose, making it globally accessible:
 
@@ -173,4 +174,33 @@ But I updated the cloud.cfg
 
 ##### Verify the installation:
 
-docker-compose --version
+* docker-compose --version
+* Outputs: 
+<img width="1062" height="556" alt="image" src="https://github.com/user-attachments/assets/78b6c403-79d7-41ee-a1b8-383738bde96b" />
+
+### Deliverable 5.  Provide a screenshot similar to the one below that shows the docker-compose version.
+* Looks like: <img width="1062" height="556" alt="image" src="https://github.com/user-attachments/assets/78b6c403-79d7-41ee-a1b8-383738bde96b" />
+
+### Hello SYS265
+The following command pulls down an Arch Linux based [docker image](https://hub.docker.com/_/archlinux), invokes it in a container, and runs /bin/echo "HELLO SYS265 SNOWY DAYS '' before deleting the container.
+
+* docker run --rm archlinux:latest /bin/echo "HELLO SYS265 SNOWY DAYS"
+
+### Deliverable 6. Provide a screenshot similar to the one below showing your "Hello Message"
+* Looks like:
+<img width="1064" height="556" alt="image" src="https://github.com/user-attachments/assets/4c41f33b-46e3-4ad7-944e-a0a9242b524f" />
+
+* Listing docker images: 
+<img width="1064" height="107" alt="image" src="https://github.com/user-attachments/assets/21dc7d58-aaf2-4960-aaa9-13ecfc30f8a1" />
+
+# WHERE I STOPPED (DELETE THIS WHEN I START WORKING TOMORROW)
+
+### Docker Arch Linux Container - do the following commands:
+Print out the current version of Ubuntu on docker01
+* cat /etc/lsb-release
+Print out the current version of docker01's linux kernel
+* echo "Current Kernal is: $(uname -a)"
+Invoke a container of the stored Ubuntu image as well as an interactive bash command prompt.
+
+Print out the kernel being used by the Ubuntu container.
+* docker run -it archlinux /bin/uname -a
