@@ -101,13 +101,76 @@ But I updated the cloud.cfg
 <img width="711" height="512" alt="image" src="https://github.com/user-attachments/assets/114ff29e-3ab2-48d7-8177-d41b86f90041" />
 
 
-### Install Docker
+### Install Docker 
+##### Link Steps (1-3): https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04
+
+* Back on docker01-daniel
+
+##### First, update your existing list of packages:
+
 * sudo apt update
-* sudo apt install apt-transport-https ca-certificates curl software-properties-common
-* curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
-* sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable"
+
+##### Next, install a few prerequisite packages which let apt use packages over HTTPS:
+
+* sudo apt install ca-certificates curl gnupg
+
+##### Then add the GPG key for the official Docker repository to your system using the modern keyring method:
+
+* sudo install -m 0755 -d /etc/apt/keyrings
+* curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+* sudo chmod a+r /etc/apt/keyrings/docker.gpg
+
+##### Add the Docker repository to APT sources. This command automatically detects your Ubuntu version:
+
+* echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+##### Update the package database with the Docker packages from the newly added repo:
+
+* sudo apt update
+
+##### Verify that you are about to install from the Docker repository instead of the default Ubuntu repository:
+
 * apt-cache policy docker-ce
-* sudo apt install docker-ce
+
+##### You’ll see output indicating that Docker is available from the Docker repository. The version number will vary, but you should see the Docker repository URL in the output.
+
+##### Finally, install Docker:
+
+* sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+##### Docker should now be installed, the daemon started, and the process enabled to start on boot. Check that it’s running:
+
 * sudo systemctl status docker
 
-* 
+### Deliverable 2.  Confirm the Docker Service is running and provide a screenshot similar to the one below:
+* On docker01-daniel it Looks like:
+<img width="911" height="257" alt="image" src="https://github.com/user-attachments/assets/08f7b311-12b0-40bb-83d3-3e02107af0d8" />
+
+* On mgmt01-daniel (using ssh) it Looks like:
+<img width="1063" height="555" alt="image" src="https://github.com/user-attachments/assets/415b54b1-efee-4857-a6f6-86c9735d3411" />
+
+### Deliverable 3. Confirm that your sudo user can access and print out version information
+* sudo docker version
+* Looks like: 
+<img width="1064" height="556" alt="image" src="https://github.com/user-attachments/assets/9b069618-f15b-4a92-bbe1-d4764e6f8fd9" />
+
+### Deliverable 4.  After running the docker hello world application as your named user & providing a screenshot similar to the one below, explain what has happened?
+* sudo docker run hello-world
+* Looks like:
+<img width="1064" height="554" alt="image" src="https://github.com/user-attachments/assets/87337f72-b77f-4eaa-9425-44d5618b66cb" />
+
+### Installing Docker Compose
+
+##### The following command downloads the release and saves the executable to /usr/local/bin/docker-compose, making it globally accessible:
+
+* sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+
+##### Set executable permissions for the docker-compose command:
+* sudo chmod +x /usr/local/bin/docker-compose
+
+##### Verify the installation:
+
+docker-compose --version
