@@ -232,10 +232,40 @@ Deliverable 8.  Research the docker run command.  What does the -d and -P mean?
 * We will call this PortX and it Looks like:
 <img width="1067" height="128" alt="image" src="https://github.com/user-attachments/assets/4a1dcbd2-13c4-4adb-94fe-16c131895a9e" />
 
+
 **Docker has configured packet forwarding on your base OS.  Traffic destined to host PortX/tcp will be sent to the containerized application listening on 80/tcp.  You will need to allow the port (32768/tcp in this case) that shows up in docker ps through your firewalld.**
 
+### Allow Port 32768
 So back on docker01 VM execute the following commands:
 
-* firewall-cmd --permanent --add-port=32768/tcp
-* firewall-cmd --reload
-* firewall-cmd --query-port=32768/tcp
+* sudo ufw allow 32768/tcp
+
+Check UFW Status
+* sudo ufw status
+
+Enable UFW (if not already enabled)
+* sudo ufw enable
+
+Check if Port is Allowed
+* sudo ufw status | grep 32768
+* Looks like:
+<img width="743" height="230" alt="image" src="https://github.com/user-attachments/assets/821b7595-0888-451b-b369-97f6a6d9ba03" />
+
+
+
+##### Differences between firewalld and ufw:<img width="1348" height="792" alt="image" src="https://github.com/user-attachments/assets/1c6eb90a-189f-4651-9ea4-f829ae869829" />
+
+
+### Deliverable 9.  Screenshot showing a browsing session between mgmt01 and docker01 on the port shown in docker ps (you may have another port)
+* Back on mgmt01-daniel
+* Looks like:
+<img width="350" height="702" alt="image" src="https://github.com/user-attachments/assets/163e24b8-64c8-4107-8f4a-6720d88e1f46" />
+
+stop the testapp and ssh back to docker01 via mgmt01:
+
+* sudo docker ps
+* sudo docker stop interesting_hofstadter
+* sudo docker ps
+* Looks like:
+<img width="1062" height="557" alt="image" src="https://github.com/user-attachments/assets/b6cd3185-432c-40d4-9ae3-fa8927fe2d3f" />
+
