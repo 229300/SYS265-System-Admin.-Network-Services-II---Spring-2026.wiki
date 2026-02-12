@@ -193,7 +193,6 @@ The following command pulls down an Arch Linux based [docker image](https://hub.
 * Listing docker images: 
 <img width="1064" height="107" alt="image" src="https://github.com/user-attachments/assets/21dc7d58-aaf2-4960-aaa9-13ecfc30f8a1" />
 
-# WHERE I STOPPED PICK UP BELOW TOMOROOW
 
 ### Docker Arch Linux Container - do the following commands:
 Print out the current version of Ubuntu on docker01
@@ -203,4 +202,40 @@ Print out the current version of docker01's linux kernel
 Invoke a container of the stored Ubuntu image as well as an interactive bash command prompt.
 
 Print out the kernel being used by the Ubuntu container.
-* docker run -it archlinux /bin/uname -a
+* sudo docker run -it archlinux /bin/uname -a
+
+
+
+### Deliverable 7.  Provide a screenshot similar to the one below and an answer to the question:  Based upon the version of kernels you see displayed within and outside of the container, what do you think is going on?
+* All of this looks like:
+<img width="1090" height="217" alt="image" src="https://github.com/user-attachments/assets/adfe5a43-0f67-448e-ac2e-e758248bead0" />
+
+##### What's going on is, containers share the host's kernel.  Unlike virtual machines, Docker containers do not have their own separate kernel; instead, they run as isolated processes on the host system and use the host's kernel directly.  In this case, I'm running an Arch Linux container (archlinux image) on an Ubuntu 24.04 host system.  Even though the container provides an Arch Linux userspace (different package manager, libraries, utilities, etc.), it's still using the Ubuntu host's kernel (6.8.0-35-generic #35-Ubuntu).
+
+
+### Docker Web Application
+The following command will pull down the image, application and dependencies associated with a simple python web application.
+
+* sudo docker run -d -P docker/getting-started
+* Looks like:
+<img width="1085" height="356" alt="image" src="https://github.com/user-attachments/assets/415e02c2-ada8-48e9-8339-5d7ca3ac080c" />
+
+
+Deliverable 8.  Research the docker run command.  What does the -d and -P mean?
+* The docker run command runs a command in a new container which will pull and start the container.  -d stands for --detach and it runs the container in the background (detached mode) instead of attaching my terminal to it.  -P stands for “publish all exposed ports” and it automatically maps all exposed ports from the container to random available ports on the host machine.
+* Research: 
+<img width="725" height="1091" alt="image" src="https://github.com/user-attachments/assets/d2378e9d-0c22-437b-ab3a-593f6d06121a" />
+
+
+### Docker Networking
+* sudo docker ps
+* We will call this PortX and it Looks like:
+<img width="1067" height="128" alt="image" src="https://github.com/user-attachments/assets/4a1dcbd2-13c4-4adb-94fe-16c131895a9e" />
+
+**Docker has configured packet forwarding on your base OS.  Traffic destined to host PortX/tcp will be sent to the containerized application listening on 80/tcp.  You will need to allow the port (32768/tcp in this case) that shows up in docker ps through your firewalld.**
+
+So back on docker01 VM execute the following commands:
+
+* firewall-cmd --permanent --add-port=32768/tcp
+* firewall-cmd --reload
+* firewall-cmd --query-port=32768/tcp
