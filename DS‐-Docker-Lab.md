@@ -221,7 +221,7 @@ The following command will pull down the image, application and dependencies ass
 <img width="1085" height="356" alt="image" src="https://github.com/user-attachments/assets/415e02c2-ada8-48e9-8339-5d7ca3ac080c" />
 
 
-Deliverable 8.  Research the docker run command.  What does the -d and -P mean?
+### Deliverable 8.  Research the docker run command.  What does the -d and -P mean?
 * The docker run command runs a command in a new container which will pull and start the container.  -d stands for --detach and it runs the container in the background (detached mode) instead of attaching my terminal to it.  -P stands for “publish all exposed ports” and it automatically maps all exposed ports from the container to random available ports on the host machine.
 * Research: 
 <img width="725" height="1091" alt="image" src="https://github.com/user-attachments/assets/d2378e9d-0c22-437b-ab3a-593f6d06121a" />
