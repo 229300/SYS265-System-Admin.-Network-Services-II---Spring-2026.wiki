@@ -269,3 +269,64 @@ stop the testapp and ssh back to docker01 via mgmt01:
 * Looks like:
 <img width="1062" height="557" alt="image" src="https://github.com/user-attachments/assets/b6cd3185-432c-40d4-9ae3-fa8927fe2d3f" />
 
+### Dockerized Wordpress
+In this example, we will use a docker compose file (docker-compose.yml) to identify the attributes of a wordpress installation to include the operating system, software and database dependencies. We will use docker-compose (as opposed to docker run) to bring up the container.
+
+##### Docker Compose vs Docker
+
+##### A Dockerfile is a text document with a series of commands used to build a docker images. Docker compose is a tool for defining and running multi-container applications.
+
+##### Docker run is entirely command line based, while docker-compose reads configuration data from a YAML file, and docker run can only start one container at a time, while docker compose will configure and run multiple.
+
+##### Parse instructions on [Quickstart: Compose and WordPress](https://github.com/docker/awesome-compose/tree/master/wordpress-mysql) to create and configure a new wordpress image.  Tip: There are plenty of related sites to achieve this.
+
+<img width="1250" height="177" alt="image" src="https://github.com/user-attachments/assets/50581591-53b5-4464-8c2d-f84ab2f299a4" />
+
+Make a project directory back on mgmt01 using ssh:
+* mkdir WordPressProject
+* ls
+* cd WordPressProject
+* Looks like:
+<img width="441" height="110" alt="image" src="https://github.com/user-attachments/assets/7e95b581-9193-4755-8fe2-b5f524bbed61" />
+
+* sudo nano docker-compose.yml
+* Won't work without **copy/paste** yet so don't save the file
+
+## Before creating and editing the file i need to enable **copy/paste**:
+* Edit the terminal properties --> Right click:
+<img width="697" height="352" alt="image" src="https://github.com/user-attachments/assets/36ae4452-fc73-4c4d-bc95-f444a34d2510" />
+
+* Check this box:
+<img width="434" height="547" alt="image" src="https://github.com/user-attachments/assets/610193bc-640e-4bc3-b27d-d3dd8c6e56d7" />
+
+
+### Now:
+* sudo nano docker-compose.yml
+* Paste the code from this link: https://github.com/docker/awesome-compose/blob/master/wordpress-mysql/compose.yaml
+* right click inisde nano:
+<img width="1083" height="567" alt="image" src="https://github.com/user-attachments/assets/9b42ecec-45aa-45e8-b4d3-b9e3e983839b" />
+
+* Ensure the contents were saved: **cat docker-compose.yml**
+* Looks like:
+<img width="1083" height="569" alt="image" src="https://github.com/user-attachments/assets/3cd66c59-8d99-49aa-b5b9-433f9d2a09c1" />
+
+* sudo docker-compose up -d
+* Output:
+<img width="750" height="93" alt="image" src="https://github.com/user-attachments/assets/2f37713a-6e0f-45a6-8dfe-3b639c7a641c" />
+
+* sudo docker ps
+* Output:
+<img width="1089" height="144" alt="image" src="https://github.com/user-attachments/assets/036858fc-46bf-4d46-ad0c-be0437ae3fa2" />
+
+### Successful Connection to WordPress Via browser!
+* Looks like:
+<img width="1416" height="881" alt="image" src="https://github.com/user-attachments/assets/be19e806-acd6-4d10-aaae-fb9cd5f4cc68" />
+
+* Installing Wordpress:
+<img width="1003" height="883" alt="image" src="https://github.com/user-attachments/assets/9e058f62-0f26-4315-8a3c-b32e5748afe4" />
+
+
+### Deliverable 10.  Provide a screenshot showing a completed Wordpress installation that contains reference to the course and your name.  You should be accessing it by hostname and not IP address.
+
+Post uploaded to Wordpress:
+<img width="1415" height="885" alt="image" src="https://github.com/user-attachments/assets/6bdc6264-e262-45ef-9c30-def7bef6f267" />
