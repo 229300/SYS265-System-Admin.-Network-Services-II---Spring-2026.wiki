@@ -62,3 +62,8 @@
 * rm README.md
 * git checkout .
 * cat README.md
+
+### Deliverable 2:
+<img width="1061" height="263" alt="image" src="https://github.com/user-attachments/assets/f8a9ee78-18c6-47f3-8647-55a72aad0247" />
+
+## Git on Windows
