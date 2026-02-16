@@ -41,9 +41,24 @@
 
 ***
 
-##### Back on track now
-
+### Back on track now
 * git config user.email daniel.scott@mymail.champlain.edu
 * git config user.name 229300
 * git commit -m "Added a README"
 * git push
+
+* Prompted for username and password
+* Username: 229300
+* Password: [Token Generated Before found in my doc]
+* Looks like:
+<img width="1038" height="358" alt="image" src="https://github.com/user-attachments/assets/ff1256be-a10f-4ea1-a767-22982830003e" />
+
+### Deliverable 1:
+<img width="2880" height="1626" alt="image" src="https://github.com/user-attachments/assets/cd6c5153-9429-4867-bf7d-2d877b18e16b" />
+
+
+## Git Clone
+* cat README.md
+* rm README.md
+* git checkout .
+* cat README.md
