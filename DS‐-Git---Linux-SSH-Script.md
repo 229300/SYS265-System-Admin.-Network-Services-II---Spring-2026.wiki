@@ -20,4 +20,6 @@
 <img width="716" height="198" alt="image" src="https://github.com/user-attachments/assets/2fc24a40-e023-475f-b118-368d7e78f3e5" />
 
 * mkdir -p DockerProject/nginx
-*
+* touch DockerProject/docker-compose.yml
+* touch DockerProject/nginx/Dockerfile
+* touch DockerProject/nginx/nginx.conf
