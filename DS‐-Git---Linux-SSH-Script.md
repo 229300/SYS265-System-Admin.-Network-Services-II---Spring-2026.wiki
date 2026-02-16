@@ -23,3 +23,17 @@
 * touch DockerProject/docker-compose.yml
 * touch DockerProject/nginx/Dockerfile
 * touch DockerProject/nginx/nginx.conf
+* tree
+* Looks like:
+<img width="1229" height="885" alt="image" src="https://github.com/user-attachments/assets/3efca54b-57d0-473d-a383-17c3237e6546" />
+
+* cd DockerProject
+* echo "docker01 configuration" >> README.md
+* ls
+* git add .
+* git status
+* Looks like:
+<img width="1536" height="589" alt="image" src="https://github.com/user-attachments/assets/433c99d2-f322-4e79-b233-93a3ee0885b9" />
+
+* git config user.email daniel.scott@mymail.champlain.edu
+* git config user.name 229300
