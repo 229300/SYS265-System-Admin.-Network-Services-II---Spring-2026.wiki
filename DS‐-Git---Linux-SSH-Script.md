@@ -10,3 +10,14 @@
 ## Create a directory Structure
 * Install tree command:
 * sudo apt install tree -y
+* Looks like:
+<img width="1884" height="1205" alt="image" src="https://github.com/user-attachments/assets/884fa0ea-81c5-4920-a846-cc93489f972d" />
+
+### Change Directories to SYS265-V2
+* cd SYS265-V2
+* Type: tree
+* Looks like:
+<img width="716" height="198" alt="image" src="https://github.com/user-attachments/assets/2fc24a40-e023-475f-b118-368d7e78f3e5" />
+
+* mkdir -p DockerProject/nginx
+*
