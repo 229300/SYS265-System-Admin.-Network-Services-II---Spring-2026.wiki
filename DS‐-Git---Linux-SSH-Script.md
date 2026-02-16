@@ -35,5 +35,15 @@
 * Looks like:
 <img width="1536" height="589" alt="image" src="https://github.com/user-attachments/assets/433c99d2-f322-4e79-b233-93a3ee0885b9" />
 
+# Warning DO THIS BEFORE PROCEEDING
+**Go to the github (in this case- SYS265-V2)**
+**Go to Settings --> Scroll down to Developer Finish --> Personal Access Tokens --> Tokens (classic) --> Generate New Token --> Generate new token (classic) --> Note: SYS265-V2 --> Expiration: Whenever --> check every box except the ones with "delete" --> Generate token**
+
+***
+
+##### Back on track now
+
 * git config user.email daniel.scott@mymail.champlain.edu
 * git config user.name 229300
+* git commit -m "Added a README"
+* git push
