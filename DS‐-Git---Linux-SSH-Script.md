@@ -164,3 +164,7 @@
 ### Deliverable 6.
 <img width="2880" height="1626" alt="image" src="https://github.com/user-attachments/assets/4f4589fb-4443-4b9a-bc74-571ab4e816fe" />
 
+
+## RSA keypair
+**Create an RSA Keypair on web01, with no passphrase required.  Copy the PUBLIC key to the local repo, see the last two lines**
+
