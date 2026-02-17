@@ -136,5 +136,13 @@
 ### Deliverable 5.
 <img width="1268" height="590" alt="image" src="https://github.com/user-attachments/assets/abf62fce-cca7-447b-9804-caaf9e31b001" />
 
-* 
+## Part 2: Hardening SSH
+**You will need to install Git.  Then clone the repository to web01.**
+
+* On web01 VM
+* sudo dnf install git -y
+* git clone https://github.com/229300/SYS265-V2
+* Looks like:
+
+**Let's organize our local repository a bit and then push the changes up to Github.  We are going to create a few directories and a shell script called secure-ssh.sh**
 
