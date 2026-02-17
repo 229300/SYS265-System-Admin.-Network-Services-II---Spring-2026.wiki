@@ -103,3 +103,19 @@
 * git config user.name 229300
 * git commit -m "Added a README to mgmt01"
 * git push
+* Looks Like:
+<img width="1173" height="750" alt="image" src="https://github.com/user-attachments/assets/4761ec78-8ad1-4768-bc76-63ba91c884fd" />
+
+### Deliverable 3.
+<img width="2880" height="1626" alt="image" src="https://github.com/user-attachments/assets/8623eea8-f805-41aa-b9b5-2577fc2628bc" />
+
+
+## Oops! the intent was to paste the actual hostname in the README file.  Figure out the correct use of echo to make it happen
+* echo $(hostname) >> README.md
+* git add .
+* git status
+* git commit -m "oops"
+* git push
+* Looks like:
+
+### Deliverable 4. 
