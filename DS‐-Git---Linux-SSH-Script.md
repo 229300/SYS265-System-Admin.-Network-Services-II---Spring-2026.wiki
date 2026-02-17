@@ -150,4 +150,11 @@
 
 * Do these commands: <img width="1207" height="332" alt="image" src="https://github.com/user-attachments/assets/5f6e3c9e-2afc-47d2-86cc-af3ee90f8597" />
 
+* nano centos7/secure-ssh.sh
+* Type the following:
+<img width="1607" height="280" alt="image" src="https://github.com/user-attachments/assets/7bcaf01d-92fa-48aa-86e0-1ca816ecaa97" />
+
+* Do these commands:
+<img width="1141" height="363" alt="image" src="https://github.com/user-attachments/assets/39c4e64d-2262-4668-9629-1e22cdcd9032" />
+
 * 
