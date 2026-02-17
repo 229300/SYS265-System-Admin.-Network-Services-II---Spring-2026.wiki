@@ -87,3 +87,14 @@
 
 * cd Desktop
 * git clone https://github.com/229300/SYS265-V2
+* Looks like:
+<img width="1176" height="666" alt="image" src="https://github.com/user-attachments/assets/becfeffc-04da-4e4e-803b-aca00076e326" />
+
+## Modify your repo
+**Create a mgmt01 directory with a README.md file with some irrelevant content**
+
+* mkdir mgmt01
+* The following commands to do:
+<img width="1061" height="475" alt="image" src="https://github.com/user-attachments/assets/9d6c8e29-114f-47d5-b192-f6d147d0de61" />
+
+* 
