@@ -85,4 +85,5 @@
 * Once Open:
 <img width="901" height="471" alt="image" src="https://github.com/user-attachments/assets/7a892152-88bb-4dc2-907e-92b3c204f754" />
 
-* 
+* cd Desktop
+* git clone https://github.com/229300/SYS265-V2
