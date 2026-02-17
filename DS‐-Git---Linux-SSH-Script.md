@@ -143,6 +143,8 @@
 * sudo dnf install git -y
 * git clone https://github.com/229300/SYS265-V2
 * Looks like:
+<img width="1249" height="265" alt="image" src="https://github.com/user-attachments/assets/43cbe68d-7cb6-4d74-aa80-2cdb4dc6360a" />
+
 
 **Let's organize our local repository a bit and then push the changes up to Github.  We are going to create a few directories and a shell script called secure-ssh.sh**
 
