@@ -112,10 +112,18 @@
 
 ## Oops! the intent was to paste the actual hostname in the README file.  Figure out the correct use of echo to make it happen
 * echo $(hostname) >> README.md
+* nano README.md
+* Delete "hostname" keep the new input
 * git add .
 * git status
 * git commit -m "oops"
 * git push
 * Looks like:
+<img width="1173" height="751" alt="image" src="https://github.com/user-attachments/assets/0439bb1b-da39-4ccd-b803-cef8e2fc6b8f" />
+
 
 ### Deliverable 4. 
+<img width="2880" height="1626" alt="image" src="https://github.com/user-attachments/assets/c9639914-7b79-4e28-976c-da44dd5242bc" />
+
+
+## Git Pull
