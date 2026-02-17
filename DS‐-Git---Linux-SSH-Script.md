@@ -183,4 +183,15 @@
 **On docker01, pull to synchronize your repo**
 
 * Navigate to docker01
-* 
+* Do these commands:
+<img width="1174" height="618" alt="image" src="https://github.com/user-attachments/assets/b3df9951-2307-40de-bbf0-d32e1ef2ff1a" />
+
+* Then do these commands:
+<img width="1736" height="263" alt="image" src="https://github.com/user-attachments/assets/bff1f235-f893-4ba5-b870-6c2936557d65" />
+
+* Time to test manual config web01 --> docker01
+* Navigate to docker01 real quick and do these commands:
+<img width="935" height="833" alt="image" src="https://github.com/user-attachments/assets/ed56b022-0406-4116-8682-7c8faef6282f" />
+
+* Navigate to web01:
+<img width="1329" height="1500" alt="image" src="https://github.com/user-attachments/assets/85e8a849-256b-4434-a1d8-ad981fdf2138" />
