@@ -194,4 +194,8 @@
 <img width="935" height="833" alt="image" src="https://github.com/user-attachments/assets/ed56b022-0406-4116-8682-7c8faef6282f" />
 
 * Navigate to web01:
+* ssh sys265@docker01-daniel
+
+### Deliverable 8. 
 <img width="1329" height="1500" alt="image" src="https://github.com/user-attachments/assets/85e8a849-256b-4434-a1d8-ad981fdf2138" />
+
