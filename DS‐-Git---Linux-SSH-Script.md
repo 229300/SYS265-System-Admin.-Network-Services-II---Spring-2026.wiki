@@ -128,3 +128,13 @@
 
 ## Git Pull
 **Now the local repository on docker01 is out of sync with the online version because of the push from mgmt01 that is not reflected in the local repo on docker01.  Let's sort that out.**
+
+* Back on docker01
+* Do these commands:
+<img width="1188" height="621" alt="image" src="https://github.com/user-attachments/assets/69ec2b16-fbc1-4b70-a145-66c8abdef59d" />
+
+### Deliverable 5.
+<img width="1268" height="590" alt="image" src="https://github.com/user-attachments/assets/abf62fce-cca7-447b-9804-caaf9e31b001" />
+
+* 
+
