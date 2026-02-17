@@ -179,3 +179,8 @@
 ### Deliverable 7.
 <img width="2880" height="1626" alt="image" src="https://github.com/user-attachments/assets/65a4da45-913a-4a6d-9e76-cd0cb31828ec" />
 
+## Hardening Script
+**On docker01, pull to synchronize your repo**
+
+* Navigate to docker01
+* 
