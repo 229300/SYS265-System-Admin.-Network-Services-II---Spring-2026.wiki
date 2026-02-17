@@ -67,3 +67,22 @@
 <img width="1061" height="263" alt="image" src="https://github.com/user-attachments/assets/f8a9ee78-18c6-47f3-8647-55a72aad0247" />
 
 ## Git on Windows
+**Install the 64-bit version of Git on mgmt01 using defaults**
+
+* Navigate to mgmt01 VM
+* Search "Git on Windows":
+<img width="1405" height="1032" alt="image" src="https://github.com/user-attachments/assets/ae8f7f1f-3331-46f3-b7db-264e48e7e540" />
+
+* <img width="1018" height="745" alt="image" src="https://github.com/user-attachments/assets/f08800bf-68bd-444c-bd9f-d8b30dbaf4dc" />
+
+* Open the file and config using default settings
+* Only thing I changed was adding the icon on my desktop everything else default:
+<img width="1206" height="935" alt="image" src="https://github.com/user-attachments/assets/82b8478c-4048-4e6d-866f-b8df2fd1a3cc" />
+
+* Installing:
+<img width="1214" height="940" alt="image" src="https://github.com/user-attachments/assets/87d2058d-8dc2-4f03-8f62-e4d067e56078" />
+
+* Once Open:
+<img width="901" height="471" alt="image" src="https://github.com/user-attachments/assets/7a892152-88bb-4dc2-907e-92b3c204f754" />
+
+* 
