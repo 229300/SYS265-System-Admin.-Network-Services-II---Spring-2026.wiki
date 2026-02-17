@@ -168,3 +168,14 @@
 ## RSA keypair
 **Create an RSA Keypair on web01, with no passphrase required.  Copy the PUBLIC key to the local repo, see the last two lines**
 
+* Should be in linux directory
+* cd public-keys/
+* Do these commands:
+<img width="1136" height="916" alt="image" src="https://github.com/user-attachments/assets/e50917d3-133c-4248-b183-4c53420bed48" />
+
+* Do these commands:
+<img width="1739" height="1496" alt="image" src="https://github.com/user-attachments/assets/39df039d-41c9-4008-8b75-ecd262c0994d" />
+
+### Deliverable 7.
+<img width="2880" height="1626" alt="image" src="https://github.com/user-attachments/assets/65a4da45-913a-4a6d-9e76-cd0cb31828ec" />
+
