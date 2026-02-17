@@ -199,3 +199,4 @@
 ### Deliverable 8. 
 <img width="1329" height="1500" alt="image" src="https://github.com/user-attachments/assets/85e8a849-256b-4434-a1d8-ad981fdf2138" />
 
+link for help:https://chatgpt.com/?utm_source=google&utm_medium=paid_search&utm_campaign=GOOG_C_SEM_GBR_Core_CHT_BAU_ACQ_PER_MIX_ALL_NAMER_US_EN_091724&c_id=21714513245&c_agid=169187630042&c_crid=713941893301&c_kwid={keywordid}&c_ims=&c_pms=9002277&c_nw=g&c_dvc=c&gad_source=1&gad_campaignid=21714513245&gbraid=0AAAAA-I0E5fCwwoArCIzIJ5G0yNZYPmLZ&gclid=CjwKCAiAncvMBhBEEiwA9GU_fk7S3nFtwPCQK3P0mA7-R3vpixlbP9l1m_pTV8L_ZEeIw-6RbsFEXRoCs14QAvD_BwE
