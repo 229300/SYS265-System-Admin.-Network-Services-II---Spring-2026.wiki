@@ -148,3 +148,6 @@
 
 **Let's organize our local repository a bit and then push the changes up to Github.  We are going to create a few directories and a shell script called secure-ssh.sh**
 
+* Do these commands: <img width="1207" height="332" alt="image" src="https://github.com/user-attachments/assets/5f6e3c9e-2afc-47d2-86cc-af3ee90f8597" />
+
+* 
