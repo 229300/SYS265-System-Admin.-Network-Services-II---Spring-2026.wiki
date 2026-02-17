@@ -97,4 +97,9 @@
 * The following commands to do:
 <img width="1061" height="475" alt="image" src="https://github.com/user-attachments/assets/9d6c8e29-114f-47d5-b192-f6d147d0de61" />
 
-* 
+* git add .
+* git status
+* git config user.email daniel.scott@mymail.champlain.edu
+* git config user.name 229300
+* git commit -m "Added a README to mgmt01"
+* git push
