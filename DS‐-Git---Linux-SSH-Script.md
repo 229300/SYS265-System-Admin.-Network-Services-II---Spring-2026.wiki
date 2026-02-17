@@ -127,3 +127,4 @@
 
 
 ## Git Pull
+**Now the local repository on docker01 is out of sync with the online version because of the push from mgmt01 that is not reflected in the local repo on docker01.  Let's sort that out.**
