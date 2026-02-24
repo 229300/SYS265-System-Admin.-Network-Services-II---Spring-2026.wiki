@@ -57,7 +57,7 @@ Change my root account password from champlain password
 * sudo passwd root
 
 Change the system hostname to whatever is appropriate
-* sudo hostnamectl set-hostname ansible01-daniel
+* sudo hostnamectl set-hostname **ansible01-daniel**
 * exit
 
 
@@ -73,7 +73,7 @@ Change my root account password from champlain password
 * sudo passwd root
 
 Change the system hostname to whatever is appropriate
-* sudo hostnamectl set-hostname ansible02-daniel
+* sudo hostnamectl set-hostname **ansible02-daniel**
 * exit
 
 ***
@@ -87,10 +87,36 @@ Change the system hostname to whatever is appropriate
 
 * sudo chmod 600 /etc/netplan/00-installer-config.yaml
 * sudo netplan apply (should give no warnings)
-3. Create DNS records for controller-daniel
+3. Add IP address to DNS Server / Create DNS records for controller-daniel
 * Navigate to mgmt01 VM --> Server manager --> DNS Manager --> Forward Lookup Zone
 * New 'A' Host:
 <img width="383" height="392" alt="image" src="https://github.com/user-attachments/assets/894ece45-f822-4090-8a33-7cc103b1e4fe" />
+
+### Ansible1 (centos)
+1. set IP address using **sudo nmtui** (i set the hostname earlier but if i didn't i wiould do it here)
+##### Remember: Always navigate to IPv4 and Change it to Manual NOT Automatic
+2. Edit a Connection
+* Looks like: 
+<img width="666" height="586" alt="image" src="https://github.com/user-attachments/assets/fc1b6415-a687-415c-a8de-e361ae164e24" />
+
+3. Restart Network for changes to take effect
+* sudo systemctl restart NetworkManager
+* ip addr (to display new IP)
+* Looks like:
+<img width="1414" height="315" alt="image" src="https://github.com/user-attachments/assets/35b38450-7dca-4954-9bab-f717dc73245d" />
+
+4. Add IP address to DNS Server via mgmt01
+* Server manager --> DNS Manager --> Forward Lookup Zone
+* New 'A' Host:
+<img width="381" height="392" alt="image" src="https://github.com/user-attachments/assets/876b6ee2-6379-4ba7-ab52-21fe5bd110ce" />
+
+### Ansible2 (rocky)
+1. set IP address using **sudo nmtui**
+2. Edit a Connection
+* Looks like: 
+
+
+
 
 
 
