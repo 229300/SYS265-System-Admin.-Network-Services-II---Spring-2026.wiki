@@ -77,7 +77,20 @@ Change the system hostname to whatever is appropriate
 * exit
 
 ***
-### Controller (Ubuntu)
-1. Configure IP address via netplan
+### Controller (Ubuntu) adding to domain
+1. Check ens (network interface)
+* ls /sys/class/net
+2. Configure IP address via netplan
 * sudo nano /etc/netplan/00-installer-config.yaml
+* Looks like:
+<img width="1667" height="526" alt="image" src="https://github.com/user-attachments/assets/7a51537d-3a80-4f09-adad-97917848f78a" />
+
+* sudo chmod 600 /etc/netplan/00-installer-config.yaml
+* sudo netplan apply (should give no warnings)
+3. Create DNS records for controller-daniel
+* Navigate to mgmt01 VM --> Server manager --> DNS Manager --> Forward Lookup Zone
+* New 'A' Host:
+<img width="383" height="392" alt="image" src="https://github.com/user-attachments/assets/894ece45-f822-4090-8a33-7cc103b1e4fe" />
+
+
 
