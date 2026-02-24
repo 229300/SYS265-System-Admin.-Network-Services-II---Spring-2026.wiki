@@ -114,7 +114,32 @@ Change the system hostname to whatever is appropriate
 1. set IP address using **sudo nmtui**
 2. Edit a Connection
 * Looks like: 
+<img width="673" height="867" alt="image" src="https://github.com/user-attachments/assets/2fd6c1c6-0f76-4e54-b2a2-de81a0b6080b" />
 
+3. Restart Network for changes to take effect
+* sudo systemctl restart NetworkManager
+* ip addr (to display new IP)
+* Looks like:
+<img width="1416" height="322" alt="image" src="https://github.com/user-attachments/assets/f8d30d3f-61b4-4bb2-b6c6-7699b7951b8d" />
+
+4. Add IP address to DNS Server via mgmt01
+* Server manager --> DNS Manager --> Forward Lookup Zone
+* New 'A' Host:
+<img width="382" height="394" alt="image" src="https://github.com/user-attachments/assets/b5d43baa-34f1-4f9a-801e-01c7685b0bab" />
+
+5. Check DNS Manager Catalog:
+<img width="833" height="584" alt="image" src="https://github.com/user-attachments/assets/feb76ffa-c019-48e9-ab0d-1da9c756530f" />
+
+
+### Disable SSH Root Login for all 3 Systems
+##### Disabling SSH root login is a standard security best practice and is not necessary to access your systems, provided you have another user account with administrative (sudo) privileges.
+##### Blocks Direct Root Access: It prevents anyone from logging in directly as the "root" user via SSH, even if they have the correct password or SSH key.
+
+* sudo nano /etc/ssh/sshd_config
+* Uncomment and Edit PermitRootLogin:
+<img width="947" height="709" alt="image" src="https://github.com/user-attachments/assets/20df0cb6-c699-4bbe-af84-a4c75e72eeec" />
+
+* sudo systemctl restart ssh
 
 
 
