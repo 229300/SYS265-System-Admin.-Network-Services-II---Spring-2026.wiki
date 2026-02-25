@@ -261,6 +261,7 @@ Change the system hostname to whatever is appropriate
 * Add **[webmin]** in between the ansibles
 * Inside nano looks like:
 <img width="804" height="119" alt="image" src="https://github.com/user-attachments/assets/f298b1ec-5813-4778-8b7e-8e267b944d04" />
+
 * Wanted output:
 <img width="710" height="261" alt="image" src="https://github.com/user-attachments/assets/9eb0dc5b-1138-4f2f-9b21-b670749325e0" />
 
@@ -268,6 +269,7 @@ Change the system hostname to whatever is appropriate
 1. <img width="924" height="177" alt="image" src="https://github.com/user-attachments/assets/2bc92de3-b6e9-48e9-a5f0-8c75a6b8bb90" />
 
 2. Go to roles and create the **.webmin.yml** file
+##### Note: I used **.webmin.yml** (with a dot). Usually, files starting with a dot are **"hidden"** in Linux. It's cleaner to name the new one ansible01_deploy.yml **without the leading dot**, but either works.  If I want to view my .webmin.yml file I need to use the command: **ls -a**.  If I want to change the file name so it's no longer hidden I do the command: **mv .webmin.yml webmin.yml**.
 * cd roles
 * nano .webmin.yml
 * Paste this information into .webmin.yml: 
@@ -296,5 +298,25 @@ Change the system hostname to whatever is appropriate
 <img width="1417" height="880" alt="image" src="https://github.com/user-attachments/assets/33e9a374-f852-466e-b425-a2ccb9e03f2b" />
 
 ### Install your own role with Ansible Galaxy
+1. I'm going to try installing **patch management**
+##### In simple terms, patch management is the process of finding, testing, and installing updates (patches) to the software and operating system on your computers
+2. Now I Update my inventory to categorize my ansible01-daniel host by type. Then test ping against just the hosts under the [patching] tag (which is ansible01)
+3. Via **deployer@controller-daniel** in the **ansible directory**:
+* nano inventory.txt
+* Add [patching] in above ansible01
+* Inside nano looks like:
+<img width="1473" height="280" alt="image" src="https://github.com/user-attachments/assets/ff9d181c-2ba1-415d-a160-af30d338f9fb" />
 
+* ansible patching -m ping -i inventory.txt
+* Looks like:
+<img width="714" height="295" alt="image" src="https://github.com/user-attachments/assets/ebecf76e-b934-4acd-9ad3-00ac7a7c9bdb" />
+
+##### NOTE!: I realized when I did the command: **ansible patching -m ping -i inventory.txt**, I was prompted for my passphrase, this was not the case last time.  Then I remembered two commands from before:
+* eval $(ssh-agent)
+* ssh-add -t 14400
+* Looks like:
+<img width="1305" height="1027" alt="image" src="https://github.com/user-attachments/assets/496ad287-f1c0-4939-98b4-0eedd7135e6c" />
+
+### Patch Management Playbook Installation
+1. 
 
