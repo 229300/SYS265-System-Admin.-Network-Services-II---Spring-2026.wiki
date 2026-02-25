@@ -231,7 +231,7 @@ Change the system hostname to whatever is appropriate
 <img width="732" height="311" alt="image" src="https://github.com/user-attachments/assets/e04c94ba-48cc-4b62-916d-33cd5d634f80" />
 
 ### First run
-1. ##### Setup the following directory hierarchy and inventory file on controller-yourname. The assumption is that ansible1-yourname and ansible2-yourname resolve via DNS. Run the first ansible ping.
+1. ##### Setup the following directory hierarchy and inventory file on controller-daniel. The assumption is that ansible01-daniel and ansible02-daniel resolve via DNS. Run the first ansible ping.
 
 * pwd 
 * mkdir -p ansible/roles 
@@ -240,7 +240,20 @@ Change the system hostname to whatever is appropriate
 * echo ansible02-daniel >> inventory.txt 
 * cat inventory.txt 
 * ansible all -m ping -i inventory.txt
+* Looks like:
+<img width="1706" height="1543" alt="image" src="https://github.com/user-attachments/assets/e8b0a11f-8aaa-4b75-8c4d-1490d005cca6" />
 
+### Ad-hoc commands
+1. These are one-off commands that are executed on the command of an ansible control node
+* Example:
+<img width="1193" height="118" alt="image" src="https://github.com/user-attachments/assets/de154c9b-295a-45f7-8831-ed037ca26cd6" />
 
+2. My own ad-hoc command:
+* Command: **ansible all -a "df -h" -i inventory.txt** (This command displays the disk space usage on all your managed nodes in a human-readable format)
+* Breakdown of Command: 
+<img width="1203" height="910" alt="image" src="https://github.com/user-attachments/assets/d323884d-08d8-46cf-abef-9a2df0bf4c10" />
+
+* Looks like:
+<img width="1287" height="605" alt="image" src="https://github.com/user-attachments/assets/39d7c3f5-1743-4370-a57a-165a424d1c16" />
 
 
