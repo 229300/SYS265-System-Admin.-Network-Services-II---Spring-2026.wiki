@@ -357,4 +357,16 @@ Change the system hostname to whatever is appropriate
 
 #### This is the best **"proof"** because if the patching was successful, this command should return **0** or **"No packages marked for update."**
 
+### Windows Automation
+1. Preparing MGMT01 for Ansible
+* Open Services Applicationas an Administrator: Windows Search- **Services**
+* Locate and Open: Windows Update
+* Change from Manual to Automatic
+* Looks like:
+<img width="458" height="524" alt="image" src="https://github.com/user-attachments/assets/5c0f1133-f07a-4fa1-bb79-8387638605e0" />
+
+* Apply the changes
+2. Start Windows Update Service
+* Looks like:
+<img width="489" height="21" alt="image" src="https://github.com/user-attachments/assets/122e5d44-bb8e-496c-8b7e-e8430653dfea" />
 
