@@ -350,7 +350,11 @@ Change the system hostname to whatever is appropriate
 * Looks like:
 <img width="1890" height="989" alt="image" src="https://github.com/user-attachments/assets/a4b44d50-1583-4238-9da7-46791e9dc552" />
 
+7. Provide a screenshot of my new service functionality from a remote client perspective **(controller-daniel)**
+* ansible patching -a "dnf check-update" -i inventory.txt
+* Looks Like:
+<img width="1556" height="243" alt="image" src="https://github.com/user-attachments/assets/b3bc318c-efd3-49f9-99a2-2925f3a289fe" />
 
-
+#### This is the best **"proof"** because if the patching was successful, this command should return **0** or **"No packages marked for update."**
 
 
