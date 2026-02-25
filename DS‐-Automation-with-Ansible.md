@@ -209,3 +209,38 @@ Change the system hostname to whatever is appropriate
 * Looks like: 
 <img width="730" height="461" alt="image" src="https://github.com/user-attachments/assets/b1201d8a-1b57-4da8-a956-ca184c6369b6" />
 
+2. Using **ssh-copy-id**, add **deployer@controller's** public key to the deployer accounts on ansible01 and ansible02
+* ssh-copy-id deployer@ansible01-daniel
+* Looks like:
+<img width="729" height="340" alt="image" src="https://github.com/user-attachments/assets/29da7d02-a261-404f-a5aa-9ec02072ea3c" />
+
+* ssh-copy-id deployer@ansible02-daniel
+* Looks like:
+<img width="730" height="361" alt="image" src="https://github.com/user-attachments/assets/f3d640a2-22f6-4f62-be8a-13ddf7f0463c" />
+
+### Demonstrate passwordless login for Ansible boxes
+1.
+<img width="1251" height="141" alt="image" src="https://github.com/user-attachments/assets/46368da7-08fb-462d-9775-1ddad0ab2e14" />
+
+* eval $(ssh-agent)
+* ssh-add -t 14400
+2. **Passwordless SSH** to ansible01 and ansible02 via **deployer@controller-daniel**
+* ssh deployer@ansible01-daniel
+* ssh deployer@ansible02-daniel
+* Looks like:
+<img width="732" height="311" alt="image" src="https://github.com/user-attachments/assets/e04c94ba-48cc-4b62-916d-33cd5d634f80" />
+
+### First run
+1. ##### Setup the following directory hierarchy and inventory file on controller-yourname. The assumption is that ansible1-yourname and ansible2-yourname resolve via DNS. Run the first ansible ping.
+
+* pwd 
+* mkdir -p ansible/roles 
+* cd ansible/ 
+* echo ansible01-daniel >> inventory.txt
+* echo ansible02-daniel >> inventory.txt 
+* cat inventory.txt 
+* ansible all -m ping -i inventory.txt
+
+
+
+
