@@ -135,13 +135,77 @@ Change the system hostname to whatever is appropriate
 ##### Disabling SSH root login is a standard security best practice and is not necessary to access your systems, provided you have another user account with administrative (sudo) privileges.
 ##### Blocks Direct Root Access: It prevents anyone from logging in directly as the "root" user via SSH, even if they have the correct password or SSH key.
 
+1. Controller
 * sudo nano /etc/ssh/sshd_config
-* Uncomment and Edit PermitRootLogin:
+* Uncomment and Change PermitRootLogin to **no**:
 <img width="947" height="709" alt="image" src="https://github.com/user-attachments/assets/20df0cb6-c699-4bbe-af84-a4c75e72eeec" />
 
 * sudo systemctl restart ssh
 
+2. Ansible1
+* Install nano: **sudo dnf install -y nano**
+* sudo dnf upgrade -y nano
+* sudo nano /etc/ssh/sshd_config
+* Uncomment and Change PermitRootLogin to **no**
+* sudo systemctl restart sshd
+* sudo systemctl status sshd
 
+3. Ansible2
+* sudo dnf install -y nano
+* sudo dnf upgrade -y nano
+* sudo nano /etc/ssh/sshd_config
+* Uncomment and Change PermitRootLogin to **no**
+* sudo systemctl restart sshd
+* sudo systemctl status sshd
 
+### Check Connection/DNS via **ssh**, **nslookup**, and **ping**
+1. SSH from mgmt01-daniel via PuTTY to controller-daniel (**login as daniel NOT deployer**):
+<img width="503" height="490" alt="image" src="https://github.com/user-attachments/assets/d6bbe4f3-1717-444c-95ad-d1caf50f9014" />
 
+* Type **bash** to begin
+2. Nslookup:
+* nslookup controller-daniel ad01-daniel
+3. Check Connection via Ping
+* ping -c1 ansible01-daniel
+* ping -c1 ansible02-daniel
+* ping -c1 champlain.edu
+* Looks like:
+<img width="696" height="787" alt="image" src="https://github.com/user-attachments/assets/6233ad6b-906b-4730-99bb-a806cf85a0cf" />
+
+### Testing Deployer Account
+1. Do the following commands:
+* sudo su - deployer
+* sudo -i
+<img width="1190" height="314" alt="image" src="https://github.com/user-attachments/assets/798def3e-59ce-4e65-8a87-921d1baa1f71" />
+
+### Installing Ansible
+* Install command: **sudo apt install ansible sshpass python3-paramiko -y**
+* ansible --version
+* Looks like:
+<img width="2567" height="379" alt="image" src="https://github.com/user-attachments/assets/a4566860-f7b6-44c4-9dbf-ded397e58003" />
+
+### Create /etc/sudoers.d/sys265 on all Linux systems
+1. On mgmt01 **ssh** into **controller-daniel** and login as **deployer**
+* sudo visudo -f /etc/sudoers.d/sys265
+##### Research: Using **visudo** is critical because it checks your syntax for errors before saving. A single typo in a sudoers file can lock you out of administrative access.
+* Edit the file:
+<img width="567" height="130" alt="image" src="https://github.com/user-attachments/assets/3b5f12c6-a123-46e9-b278-b978dedc8bc5" />
+
+2. On mgmt01 **ssh** into **ansible01-daniel** and login as **deployer**
+* sudo visudo -f /etc/sudoers.d/sys265
+* Edit the file:
+<img width="511" height="166" alt="image" src="https://github.com/user-attachments/assets/347710c8-d78a-4d0c-94e5-d5f834d7ae24" /> 
+
+3. On mgmt01 **ssh** into **ansible02-daniel** and login as **deployer**
+* sudo visudo -f /etc/sudoers.d/sys265
+* Edit the file:
+<img width="523" height="152" alt="image" src="https://github.com/user-attachments/assets/dfbd2d9a-de46-491c-a8f6-9fffe2d47609" />
+
+### Generate RSA Key pair on Controller with a **passphrase protected private key**
+1. Generating the key pair 
+* ssh-keygen -t rsa (creates a public and private key pair)
+* Use defualt directory to save key (by hitting enter) (saves the key to the file /home/deployer/.ssh/id_rsa)
+* input passphrase
+* Looks like: 
+<img width="730" height="461" alt="image" src="https://github.com/user-attachments/assets/b1201d8a-1b57-4da8-a956-ca184c6369b6" />
 
