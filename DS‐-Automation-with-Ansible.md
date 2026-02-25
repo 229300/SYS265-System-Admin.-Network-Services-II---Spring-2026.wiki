@@ -329,19 +329,28 @@ Change the system hostname to whatever is appropriate
 3. Create the Playbook:
 * nano patching.yml
 * Paste the playbook info into **patching.yml**:
-<img width="1480" height="334" alt="image" src="https://github.com/user-attachments/assets/f9edadd4-026f-4b82-8cc8-7c0dc17880cc" />
+<img width="1460" height="434" alt="image" src="https://github.com/user-attachments/assets/c41e8345-0171-40c5-8733-e4bf33f8e3bf" />
 
-* Breakdown of playbook:
-<img width="1147" height="622" alt="image" src="https://github.com/user-attachments/assets/ac6d6d8e-41cf-4fd4-b421-ae9abe1a0652" />
-
+4. Breakdown of playbook:
+##### The Header (---) YAML Start- These three dashes signify the beginning of a YAML file
+##### name- Install Patch Management on CentOS: This is a human-readable label
+##### hosts: patching- This tells Ansible which group of servers to target. It will look for the [patching] header I added to the inventory.txt file
+##### become: yes- This is a security instruction. It tells Ansible to "become" the root user (using sudo) on the target machine
+##### tasks:- This starts the list of specific actions Ansible will take on the server
+##### name: Update all system packages- This is a label for this specific step, I will see this text right before the task runs
+##### dnf:- This is the module Ansible uses to manage software on modern Red Hat-based systems like Rocky Linux 9 and CentOS 8/9
+##### name: "*"- The asterisk is a wildcard. It tells the dnf module to look at every single package currently installed on the system
+##### state: latest- This is the "goal" state. It tells Ansible: "Check the official repositories; if there is a newer version of any package available, download and install it."
 * cd .. (change directory back to ansible)
-4. Optional Ping Again
+5. Optional Ping Again
 * ansible patching -m ping -i inventory.txt
 * Should display success
-5. Execute the playbook:
+6. Execute the playbook:
 * ansible-playbook -i inventory.txt roles/patching.yml
 * Looks like:
-<img width="2880" height="1626" alt="image" src="https://github.com/user-attachments/assets/c8bfcbc7-bbcc-48ea-87a6-a04f6068271b" />
+<img width="1890" height="989" alt="image" src="https://github.com/user-attachments/assets/a4b44d50-1583-4238-9da7-46791e9dc552" />
+
+
 
 
 
