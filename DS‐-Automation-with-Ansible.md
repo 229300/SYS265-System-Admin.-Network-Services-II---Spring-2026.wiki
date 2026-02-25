@@ -256,4 +256,29 @@ Change the system hostname to whatever is appropriate
 * Looks like:
 <img width="1287" height="605" alt="image" src="https://github.com/user-attachments/assets/39d7c3f5-1743-4370-a57a-165a424d1c16" />
 
+3. Update your inventory to categorize your ansible02 host by type. Then test ping against just the hosts under the [webmin] tag
+* nano inventory.txt
+* Add **[webmin]** in between the ansibles
+* Inside nano looks like:
+<img width="804" height="119" alt="image" src="https://github.com/user-attachments/assets/f298b1ec-5813-4778-8b7e-8e267b944d04" />
+* Wanted output:
+<img width="710" height="261" alt="image" src="https://github.com/user-attachments/assets/9eb0dc5b-1138-4f2f-9b21-b670749325e0" />
+
+### Webmin Playbook Installation
+1. <img width="924" height="177" alt="image" src="https://github.com/user-attachments/assets/2bc92de3-b6e9-48e9-a5f0-8c75a6b8bb90" />
+
+2. Go to roles and create the **.webmin.yml** file
+* cd roles
+* nano .webmin.yml
+* Paste this information into .webmin.yml: 
+<img width="2570" height="1552" alt="image" src="https://github.com/user-attachments/assets/61d8958d-6202-4ccb-994a-5c57de566678" />
+<img width="2566" height="187" alt="image" src="https://github.com/user-attachments/assets/e23a397c-5b92-450d-b287-dfbf1e1a2049" />
+
+* cd .. (leave roles and change to ansible)
+3. Execute the playbook:
+* ansible-playbook -i inventory.txt roles/.webmin.yml
+* Looks like:
+<img width="2564" height="1544" alt="image" src="https://github.com/user-attachments/assets/e839a2d6-9318-44a4-9f94-1e2badc1aa20" />
+
+##### The reason that webmin only executes on ansible02 is because we labeled it as so in the **inventory.txt** file with [webmin]. I organized it so ansible02-daniel is under a group header called [webmin].  This is done by placing [webmin] above ansible02 in the **inventory.txt** file.
 
