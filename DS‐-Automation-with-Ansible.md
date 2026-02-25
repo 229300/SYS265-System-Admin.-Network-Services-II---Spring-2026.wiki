@@ -280,5 +280,21 @@ Change the system hostname to whatever is appropriate
 * Looks like:
 <img width="2564" height="1544" alt="image" src="https://github.com/user-attachments/assets/e839a2d6-9318-44a4-9f94-1e2badc1aa20" />
 
-##### The reason that webmin only executes on ansible02 is because we labeled it as so in the **inventory.txt** file with [webmin]. I organized it so ansible02-daniel is under a group header called [webmin].  This is done by placing [webmin] above ansible02 in the **inventory.txt** file.
+4. **The reason that webmin only executes on ansible02 is because we labeled it as so in the **inventory.txt** file with [webmin]. I organized it so ansible02-daniel is under a group header called [webmin].  This is done by placing [webmin] above ansible02 in the **inventory.txt** file.**
+
+### Login to webmin as root@ansible02
+1. Navigate to a browser via mgmt01-daniel and search:
+* **https://ansible02-daniel.daniel.local:10000**
+* Continue through the warning:
+<img width="1314" height="852" alt="image" src="https://github.com/user-attachments/assets/dfadc82e-b676-4939-95f1-0196dca1b057" />
+
+* Login Page looks like:
+<img width="1416" height="889" alt="image" src="https://github.com/user-attachments/assets/81324c8b-9647-4819-b7eb-2924dc00e268" />
+
+* Sign in with **root** as username and password (i set earlier)
+* Looks like:
+<img width="1417" height="880" alt="image" src="https://github.com/user-attachments/assets/33e9a374-f852-466e-b425-a2ccb9e03f2b" />
+
+### Install your own role with Ansible Galaxy
+
 
