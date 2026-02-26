@@ -440,6 +440,45 @@ Change the system hostname to whatever is appropriate
 * ansible windows -i inventory.txt -m win_ping -u daniel.scott-adm@daniel.local --ask-pass
 
 # Didn't work for me workaround time
+1. Navigate to wks01-daniel
+2. Navigate to Services Application / Windows Search: Services
+3. Navigate to Windows Update
+4. Change Windows Update Startup Type: From Manual to **Automatic**
+* Apply the changes
+5. Run PowerShell as an Administrator
+6. Do these commands:
+* New-NetFirewallRule -Name sshd -DisplayName 'Allow SSH' -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 22
+* Get-WindowsCapability -Online | Where-Object Name -like 'OpenSSH*'
+* OpenSSH.Server is most likely **NotPresent** 
+7. Install OpenSSH.Server
+* Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+* Looks like:
+<img width="820" height="197" alt="image" src="https://github.com/user-attachments/assets/c97b041e-32f3-4e77-b080-0577dfe175f7" />
+
+8. Ensure SSH is Running:
+* Start-Service sshd (outputs warning)
+* Set-Service -Name sshd -StartupType 'Automatic'
+* Start-Service sshd (now its clean)
+9. Set Powershell to be the Default Shell for SSH
+* Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true  
+* New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
+10. Test Connectivity from **controller-daniel** to **wks01-daniel**
+* ssh daniel.scott-loc@daniel.local@wks01-daniel
+* Should be successful
+* ping 10.0.5.150
+* Looks like:
+<img width="1332" height="604" alt="image" src="https://github.com/user-attachments/assets/bdd4e9ed-a30f-401b-aa8e-8d3a2f9055f1" />
+11. Rerun win_ping
+* ansible windows -i inventory.txt -m win_ping -u daniel.scott-adm@daniel.local --ask-pass
+* Looks like:
+<img width="1837" height="1050" alt="image" src="https://github.com/user-attachments/assets/86303a22-2313-422c-bb95-755ef4e4fb51" />
+
+##### Throw one of these in there if it still doesn't work but it should now.  Also ensure the forward lookup and reverse lookups are pointing to the same IP address. The (I believe) Optional command: # This enables the built-in rule for IPv4 pings
+Enable-NetFirewallRule -DisplayName "File and Printer Sharing (Echo Request - ICMPv4-In)"
+
+### Software deployment using win_chocolatey
+
+
 
 
 
