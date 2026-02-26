@@ -477,8 +477,39 @@ Change the system hostname to whatever is appropriate
 Enable-NetFirewallRule -DisplayName "File and Printer Sharing (Echo Request - ICMPv4-In)"
 
 ### Software deployment using win_chocolatey
+1. Construct a new playbook within the roles directory called **windows_software.yml**. This is a simple playbook that uses built-in ansible functionality as opposed to a downloaded role. The list of tasks below will use a module called [win_chocolatey](https://chocolatey.org/) which is a package manager for Windows similar to apt-get or yum that is becoming more popular in enterprises.
+2. Navigate to controller-daniel **ansible/roles/** directory
+* Most likely already in ansible directory
+* cd roles
+* nano windows_software.yml
+* Looks like:
+<img width="848" height="246" alt="image" src="https://github.com/user-attachments/assets/4dffee32-03e0-492f-b1af-a984dd3244ab" />
+
+### Installation
+1. cd ..
+2. cat roles/windows_software.yml
+3. Execute the playbook:
+* ansible-playbook -i inventory.txt roles/windows_software.yml -u daniel.scott-adm@daniel.local --ask-pass
+* Looks like:
+<img width="2233" height="1344" alt="image" src="https://github.com/user-attachments/assets/8e9a8ee5-64ab-40c1-a098-5dd77b77f01b" />
+
+### Adding Notepad++ to wks01 and mgmt01
+1. See if you can figure out how to add the Notepad++ for windows package to wks1 and mgmt01.  Rerun your playbook.
+2. Add a line in the windows_software.yml file that says **notepadplusplus**
+* cd roles
+* nano windows_software.yml
+* Looks like: 
+<img width="856" height="252" alt="image" src="https://github.com/user-attachments/assets/6ecd06ac-3b5d-4fb2-9ee9-d1e7d0a8ef0f" />
+
+* cd ..
+3. Re-run Playbook:
+<img width="2042" height="1278" alt="image" src="https://github.com/user-attachments/assets/b2495aba-2f91-4ec2-9253-d8b9d8e918f2" />
 
 
+### SSH to mgmt01 and Prove Notepad++ Installation
+1. ssh daniel.scott-adm@daniel.local@mgmt01-daniel
+2. Do these commands:
+<img width="1368" height="658" alt="image" src="https://github.com/user-attachments/assets/11ed04c6-3c21-4941-84f1-c69fac9d8ca4" />
 
 
 
