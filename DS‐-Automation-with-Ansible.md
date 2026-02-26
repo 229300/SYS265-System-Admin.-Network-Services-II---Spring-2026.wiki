@@ -360,8 +360,8 @@ Change the system hostname to whatever is appropriate
 ### Windows Automation
 1. Preparing MGMT01 for Ansible
 * Open Services Applicationas an Administrator: Windows Search- **Services**
-* Locate and Open: Windows Update
-* Change from Manual to Automatic
+* Locate and Open: **Windows Update**
+* Change from Manual to **Automatic**
 * Looks like:
 <img width="458" height="524" alt="image" src="https://github.com/user-attachments/assets/5c0f1133-f07a-4fa1-bb79-8387638605e0" />
 
@@ -370,3 +370,91 @@ Change the system hostname to whatever is appropriate
 * Looks like:
 <img width="489" height="21" alt="image" src="https://github.com/user-attachments/assets/122e5d44-bb8e-496c-8b7e-e8430653dfea" />
 
+### Install **OpenSSH Server** via Powershell Admin Prompt
+1. On mgmt admin powershell:
+2. Check for what we have installed:
+* Get-WindowsCapability -Online | Where-Object Name -like 'OpenSSH*'
+* Looks like:
+<img width="806" height="358" alt="image" src="https://github.com/user-attachments/assets/268834a7-8ef3-44b1-9383-78e03f2d0155" />
+#### This shows that the OpenSSH.Client is installed and the OpenSSH.Server is not.  Next step is to install **OpenSSH.Server**!
+
+3. Install OpenSSH.Server:
+* Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+* Should display:
+<img width="780" height="153" alt="image" src="https://github.com/user-attachments/assets/1d0eedce-38bf-4c98-b333-0c614cb18cab" />
+
+* Start-Service sshd (outputs warning)
+* Set-Service -Name sshd -StartupType 'Automatic'
+* Start-Service sshd (now its clean)
+4. Check for what's installed again:
+* Looks like:
+<img width="817" height="177" alt="image" src="https://github.com/user-attachments/assets/c22ba920-ce2d-440d-a508-a8f8c5bf3867" />
+
+### Set Powershell to be the Default Shell for SSH
+* Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true
+#### This command modifies the Windows Registry to change how PowerShell asks for credentials.  
+* New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
+#### This command sets PowerShell as the default shell for anyone connecting to that Windows machine via SSH
+
+### SSH into mgmt01
+1. Navigate to controller-daniel VM
+2. From deployer@controller-daniel ansible directory:
+* ssh daniel.scott-adm@daniel.local@mgmt01-daniel
+* Looks like:
+<img width="831" height="216" alt="image" src="https://github.com/user-attachments/assets/e534fde8-9f98-4488-9721-ccd2458673a7" />
+
+3. Update Inventory file to add a new group called windows with mgmt01-yourname as the host in that group.  Also include the variables associated with that group [windows:vars]
+* exit ssh
+* Should be back on deployer@controller-daniel in the ansible directory
+* nano inventory.txt
+* Add [windows] in above mgmt01-daniel
+* Add [windows:vars] above ansible_shell_type=powershell
+* Inside nano looks like:
+<img width="1473" height="280" alt="image" src="https://github.com/user-attachments/assets/ff9d181c-2ba1-415d-a160-af30d338f9fb" />
+
+* cat inventory.txt (should match the teachers)
+* ansible windows -i inventory.txt -m win_ping -u daniel.scott-adm@daniel.local --ask-pass
+* Looks like:
+<img width="2071" height="239" alt="image" src="https://github.com/user-attachments/assets/1838d7aa-af61-4185-91b6-0865165ad621" />
+
+4. Updating Inventory for wks01:
+* nano inventory.txt
+* Add [windows] in above wks01-daniel
+* Inside nano looks like:
+<img width="810" height="271" alt="image" src="https://github.com/user-attachments/assets/ca52760b-d2e3-44bc-af60-107d8d722008" />
+
+
+5. Add wks01 to your inventory under the windows category.  If I rerun the win_ping  I will likely get the following common error:
+<img width="1243" height="432" alt="image" src="https://github.com/user-attachments/assets/01d79bda-56b6-4c75-b02a-04f8b509d270" />
+
+6. I can fix this in one of two ways.  The first would be to ssh into wks1 first and accept the key. The second would be to ignore unknown hosts and you would do so by adding the following file to the directory in which you are running your ansible commands
+
+7. Adding ansible.cfg in "ansible" directory:
+* pwd
+* nano ansible.cfg
+* Looks like:
+<img width="799" height="116" alt="image" src="https://github.com/user-attachments/assets/a991b7b8-418c-43da-944c-568be734ee85" />
+
+* cat ansible.cfg (verify)
+8. Rerun the ping:
+* ansible windows -i inventory.txt -m win_ping -u daniel.scott-adm@daniel.local --ask-pass
+
+# Didn't work for me workaround time
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+***
+#### Link to Docs: https://docs.google.com/document/d/1L8nEN4oF1u7NbXo-N0hTY4ZKJZop3OEDSXC8rO6gbpA/edit?tab=t.0#heading=h.qt02ywaf56w2
+
+##### Best Google AI Link: https://www.google.com/search?q=how+do+i+Disable+SSH+Root+Login+via+sudo+nano+%2Fetc%2Fssh%2Fsshd_config&sca_esv=80b90e68a26a4cba&sxsrf=ANbL-n48yKtgM5PHVfBgGQwIuoOkI-cbsg%3A1771970320479&source=hp&ei=EB-eaeyUEcXe2roP6IzUkQI&iflsig=AFdpzrgAAAAAaZ4tIKX5T2iC4qD_oF34Z3PaGkxHuJ5z&aep=22&ved=0ahUKEwjs3Pjrj_OSAxVFr1YBHWgGNSIQteYPCBo&oq=&gs_lp=Egdnd3Mtd2l6IgBIAFAAWABwAHgAkAEAmAEAoAEAqgEAuAEByAEAmAIAoAIAmAMAkgcAoAcAsgcAuAcAwgcAyAcAgAgA&sclient=gws-wiz&mstk=AUtExfAAJfgDoxP6vRX4anatBv83gPz6MYTiu60jF8v64FQCo6BfYuxI4DSSD9ISia7yDVreosGjnRGGPOyHin8SM0SoXyjpIeK58iNiknAn8YOg7Pp2P4c5lj_P4ejPF_WF74gFQfS8sG0c1OCIT-KYCzRtwkW2IFlEqhFzqnwB0dqZtH5mqWvNhh8Z4gMpGKVWMySdi_nXZrncuUrKKUEq9sDuEXkcGQnlNOplKNKbaBYIy3sTCwyC6vXAhw9ZZb3nffvsNPGwOOJCTC4hq2eqg2wSpofCsEhHOLc&csuir=1&lns_mode=cvst&udm=50
