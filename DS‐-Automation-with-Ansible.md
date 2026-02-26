@@ -468,13 +468,13 @@ Change the system hostname to whatever is appropriate
 * ping 10.0.5.150
 * Looks like:
 <img width="1332" height="604" alt="image" src="https://github.com/user-attachments/assets/bdd4e9ed-a30f-401b-aa8e-8d3a2f9055f1" />
+
 11. Rerun win_ping
 * ansible windows -i inventory.txt -m win_ping -u daniel.scott-adm@daniel.local --ask-pass
 * Looks like:
 <img width="1837" height="1050" alt="image" src="https://github.com/user-attachments/assets/86303a22-2313-422c-bb95-755ef4e4fb51" />
 
-##### Throw one of these in there if it still doesn't work but it should now.  Also ensure the forward lookup and reverse lookups are pointing to the same IP address. The (I believe) Optional command: # This enables the built-in rule for IPv4 pings
-Enable-NetFirewallRule -DisplayName "File and Printer Sharing (Echo Request - ICMPv4-In)"
+##### Throw one of these in there if it still doesn't work but it should now.  Also ensure the forward lookup and reverse lookups are pointing to the same IP address. The (I believe) Optional command: Enable-NetFirewallRule -DisplayName "File and Printer Sharing (Echo Request - ICMPv4-In)"
 
 ### Software deployment using win_chocolatey
 1. Construct a new playbook within the roles directory called **windows_software.yml**. This is a simple playbook that uses built-in ansible functionality as opposed to a downloaded role. The list of tasks below will use a module called [win_chocolatey](https://chocolatey.org/) which is a package manager for Windows similar to apt-get or yum that is becoming more popular in enterprises.
