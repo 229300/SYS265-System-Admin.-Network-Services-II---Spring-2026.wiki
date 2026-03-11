@@ -1,6 +1,6 @@
-### Objectives: 
-* Setup GPO
-* Deploy Application
+# Objectives: 
+## Setup GPO
+## Deploy Application
 
 ### Prepare an OU, User & Workstation
 1. Before we get into configuring a Group Policy Object (GPO) within Active Directory (AD), let’s set the AD stage to deploy a software package. Via AD Users & Computers, create a “Test OU”.
