@@ -64,7 +64,7 @@
 
 4. Edit the new GPO by creating a new Software installation, and assign Putty’s .msi package to deploy
 * Right click the new GPO I created --> Edit --> Computer Configuration --> Policies --> Software Settings --> Software Installation
-* Create a new package --> In the search bar of File Explorer Type: **\\mgmt01-daniel\Software:**
+* Create a new package --> In the search bar of File Explorer Type: **\\\mgmt01-daniel\Software:**
 <img width="874" height="222" alt="image" src="https://github.com/user-attachments/assets/111e711f-153f-4563-8a79-bb120b85f726" />
 
 5. With the new GPO setting
