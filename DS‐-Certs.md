@@ -79,3 +79,106 @@
 
 ### Add Certificate Authority Management Tools on MGMT01
 1. With the new service and its configuration is on ad01, now add the appropriate feature on mgmt01
+* Select MGMT01 from server pool → Next
+* Click Next on Roles page (don't select any roles)
+2. On Features page:
+* Expand Remote Server Administration Tools
+* Expand Role Administration Tools
+* Expand AD CS and AD DS Tools
+* Check Certification Authority Tools (check both "CA Management Tools" and "Online Responder Tools" if available)
+* Looks like: 
+<img width="875" height="621" alt="image" src="https://github.com/user-attachments/assets/5b272bd9-f4ad-4ed1-9d49-ad4cbb4a5eeb" />
+3. Install: 
+<img width="871" height="618" alt="image" src="https://github.com/user-attachments/assets/d39be72c-931b-46cd-b09d-3aac9cc1ae8f" />
+
+### View Export Root CA Certificate
+1. On mgmt01 Navigate to **AD CS**
+2. Right click AD01-DANIEL and select Certificate Authority
+<img width="1416" height="887" alt="image" src="https://github.com/user-attachments/assets/6feddc9e-0486-4e87-bf10-ee72f8edfa77" />
+
+* Looks like:
+<img width="833" height="297" alt="image" src="https://github.com/user-attachments/assets/047f813b-8493-4e72-8577-9d2bee54e931" />
+
+3. Inside certsrv 
+* Right-click Daniel's Root CA → Properties
+* Under the General tab, you'll see CA certificates: with Certificate #0 listed
+* Select Certificate #0 → click View Certificate
+* Looks like:
+<img width="440" height="595" alt="image" src="https://github.com/user-attachments/assets/f747c2ce-a00a-445f-9ccc-bd96aa4695fa" />
+
+4. Notice:
+* Issued to: Daniel's Root CA
+* Issued by: Daniel's Root CA ← **(self-signed! Because it's the Root)**
+* Looks like:
+<img width="488" height="618" alt="image" src="https://github.com/user-attachments/assets/e21104b7-f049-46fa-8b38-a0124e13d281" />
+
+5. Export the Root CA Certificate 
+* Click the Details tab → click Copy to File...
+* Click Next in the Certificate Export Wizard
+* Select DER encoded binary X.509 (.CER) → Next
+* Open Admin Powershell
+
+Type: 
+* New-Item -Path "C:\CertEnroll" -ItemType Directory
+* New-SmbShare -Name "CertEnroll" -Path "C:\CertEnroll" -FullAccess "Everyone"
+* Looks like:
+<img width="915" height="352" alt="image" src="https://github.com/user-attachments/assets/48e8daa2-76ce-4c29-9488-925480421ac3" />
+
+
+* Browse to the shared location I just made
+* Name it something like RootCA.cer → Next
+* Looks like:
+<img width="603" height="233" alt="image" src="https://github.com/user-attachments/assets/7f541d2c-4e2f-4664-8019-f6316fb73abf" />
+
+* Click Finish and Displays the Export was Successful
+
+### Install the Subordinate CA on mgmt01
+1. On mgmt01 open Server Manager
+* Manage → Add Roles and Features
+2. Server Roles:
+* Check Active Directory Certificate Services
+3. Role Services Check both:
+* Certification Authority
+* Certification Authority Web Enrollment
+* When prompted about IIS dependencies, click **Add Features** and leave IIS defaults as-is
+* Click Next → Install
+* Successful Install:
+<img width="523" height="81" alt="image" src="https://github.com/user-attachments/assets/6b571f9c-67d0-4734-bd82-136cc7977fa0" />
+
+
+### Configure the Subordinate CA
+1. Click the ⚠️ flag → Configure Active Directory Certificate Services
+2. Credentials:
+<img width="841" height="621" alt="image" src="https://github.com/user-attachments/assets/ad5b0f49-df41-48d9-a675-a3b8715e9589" />
+
+3. Role Services:
+* Check both:
+<img width="840" height="456" alt="image" src="https://github.com/user-attachments/assets/af042c4d-e3f0-4c20-9c39-f9bf2e6e8fba" />
+
+4. Setup Type:
+* Select Enterprise CA → Next
+5. CA Type
+* Select Subordinate CA → Next
+6. Create a new private key → Next
+7. Cryptography: 
+* Default Microsoft provider is fine: (RSA#Microsoft Software Key Storage Provider)
+* Hash algorithm: SHA512
+* Key length: 4096
+8. CA Name:
+* Common Name = Daniel's Issuing CA → Next
+9. Certificate Request
+* Select Send a certificate request to a parent CA
+* Under "Parent CA:", select your Root CA (should auto-detect)
+* Looks Like:
+<img width="846" height="616" alt="image" src="https://github.com/user-attachments/assets/050133e9-0c9e-4bd7-862c-88e567773616" />
+
+* Click Next
+10. Confirmation:
+* Looks like:
+<img width="629" height="508" alt="image" src="https://github.com/user-attachments/assets/4b17e90d-c4ca-4133-95fd-0bc503dbfe56" />
+
+11. Configure
+* Looks like:
+<img width="609" height="222" alt="image" src="https://github.com/user-attachments/assets/8e355a27-e1a7-4bca-bd07-0c09967f040a" />
+
+### Verify the Sub-CA Certificate
