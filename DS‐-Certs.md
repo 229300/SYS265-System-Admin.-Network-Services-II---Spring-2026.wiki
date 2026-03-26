@@ -347,7 +347,31 @@ Type:
 <img width="356" height="314" alt="image" src="https://github.com/user-attachments/assets/e373b988-5430-41df-abcf-d49879376364" />
 
 4. Add connections:
-* Click Add → Add Manually → Servers → add ad01
-* Click Add → Add Manually → Windows PCs → add wks01
+* Click Add → Add Manually → Servers → add ad01:
+<img width="581" height="699" alt="image" src="https://github.com/user-attachments/assets/587947e0-5630-4dfe-ba99-9509c0743500" />
+
+* Click Add → Add Manually → Windows PCs → add wks01:
+<img width="1416" height="882" alt="image" src="https://github.com/user-attachments/assets/dbe9797a-adf0-4c3c-9002-26ae79cf5af6" />
 
 ##### mgmt01 should already be listed as the Gateway
+
+5. Install extensions:
+* Go to Settings (gear icon) → Extensions
+* Install: Active Directory and DNS extensions
+AD Looks like:
+<img width="1416" height="880" alt="image" src="https://github.com/user-attachments/assets/8d8221f1-f253-46e5-9409-4127da47cbc6" />
+
+DNS:
+<img width="1416" height="884" alt="image" src="https://github.com/user-attachments/assets/861ebc26-9f78-40c3-bb18-c5b1e21f7135" />
+
+* Uninstall: All Azure and All Cluster extensions
+* Azure:
+<img width="1031" height="593" alt="image" src="https://github.com/user-attachments/assets/480d67ad-fec1-4e2a-8f64-2496a47d6e34" />
+
+Cluster:
+<img width="1059" height="600" alt="image" src="https://github.com/user-attachments/assets/00796ff5-7bd1-45ab-927a-c2c4b68a980e" />
+
+
+<img width="1259" height="823" alt="image" src="https://github.com/user-attachments/assets/b800dfe8-6567-40df-9c37-baf53aae226d" />
+
+<img width="1261" height="839" alt="image" src="https://github.com/user-attachments/assets/0db9086d-665c-4466-8ca0-6aa162fad059" />
