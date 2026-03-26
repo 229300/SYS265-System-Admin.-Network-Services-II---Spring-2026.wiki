@@ -302,8 +302,36 @@ Type:
 1. On wks01
 * Windows search → type **mmc**
 * File → Add/Remove Snap-in...
-* Select Certificates → Add → choose My user account → Finish → OK
+* Select Certificates → Add → My user account → Finish → OK
 * Looks like:
 <img width="1051" height="603" alt="image" src="https://github.com/user-attachments/assets/87dc14ad-332f-4341-8dd5-d484177a30ec" />
 
-2. 
+2. Navigate to Certificates - Current User:
+* Open Personal → Certificates
+* Should look like:
+<img width="1202" height="398" alt="image" src="https://github.com/user-attachments/assets/8ab7406d-824e-439a-a49b-cf37bc58328b" />
+
+### Windows Admin Center
+
+##### While we might love our Server Management Console, there’s another alternative tool allowing host management, although this one relies upon web services allowing for greater flexibility.
+
+1. Download & Install Windows Admin Center (WAC)
+* On mgmt vm Navigate to Microsoft Edge
+* Type: https://www.microsoft.com/en-us/evalcenter/evaluate-windows-admin-center
+* Fill out the registration form
+* Click Download
+* Open it:
+<img width="876" height="312" alt="image" src="https://github.com/user-attachments/assets/79ee1a84-d0ae-4fe6-af28-a07b2813792a" />
+
+* Select Express setup
+* Choose Generate a self-signed certificate
+* Disable automatic updates
+* Install:
+<img width="717" height="553" alt="image" src="https://github.com/user-attachments/assets/3f70bcfa-7e4d-4f3a-956d-c728c9e727de" />
+
+2. After installation, Windows Admin Center (WAC) will be accessible via browser at https://mgmt01-daniel.daniel.local
+
+3. Configure WAC
+* Navigate to https://mgmt01-daniel.daniel.local
+* Login with -adm account:
+<img width="1416" height="881" alt="image" src="https://github.com/user-attachments/assets/637783ac-d835-4101-bc8f-d17d41d29912" />
