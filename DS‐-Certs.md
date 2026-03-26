@@ -372,6 +372,8 @@ Cluster:
 <img width="1059" height="600" alt="image" src="https://github.com/user-attachments/assets/00796ff5-7bd1-45ab-927a-c2c4b68a980e" />
 
 
+### DNS View:
 <img width="1259" height="823" alt="image" src="https://github.com/user-attachments/assets/b800dfe8-6567-40df-9c37-baf53aae226d" />
 
+### AD DS View:
 <img width="1261" height="839" alt="image" src="https://github.com/user-attachments/assets/0db9086d-665c-4466-8ca0-6aa162fad059" />
