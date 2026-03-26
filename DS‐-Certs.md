@@ -335,3 +335,19 @@ Type:
 * Navigate to https://mgmt01-daniel.daniel.local
 * Login with -adm account:
 <img width="1416" height="881" alt="image" src="https://github.com/user-attachments/assets/637783ac-d835-4101-bc8f-d17d41d29912" />
+
+* Install:
+<img width="717" height="553" alt="image" src="https://github.com/user-attachments/assets/3f70bcfa-7e4d-4f3a-956d-c728c9e727de" />
+
+2. After installation, Windows Admin Center (WAC) will be accessible via browser at https://mgmt01-daniel.daniel.local
+
+3. Configure WAC
+* Navigate to https://mgmt01-daniel.daniel.local
+* Login with -adm account:
+<img width="356" height="314" alt="image" src="https://github.com/user-attachments/assets/e373b988-5430-41df-abcf-d49879376364" />
+
+4. Add connections:
+* Click Add → Add Manually → Servers → add ad01
+* Click Add → Add Manually → Windows PCs → add wks01
+
+##### mgmt01 should already be listed as the Gateway
