@@ -238,3 +238,72 @@ Type:
 6. Navigate to Security Tab:
 * Select Authenticated Users
 * Allow: **Read, Enroll, Autoenroll**
+* Click Apply → Click OK
+* Looks like:
+<img width="444" height="620" alt="image" src="https://github.com/user-attachments/assets/0a8fcb77-3c7c-412c-9475-264277daee3d" />
+
+7. Issue the New Template on the Sub-CA (Daniel's Issuing CA - MGMT01)
+* Back in MGMT01-DANIEL Certificate Authority, under Daniel's Issuing CA
+* Right-click Certificate Templates → New → Certificate Template to Issue
+* Select Champ Lab User from the list → OK:
+<img width="644" height="414" alt="image" src="https://github.com/user-attachments/assets/33af4af6-22f7-4ed9-8d58-f674709aca8e" />
+
+* Under Certificate Templates:
+<img width="835" height="446" alt="image" src="https://github.com/user-attachments/assets/4fce5597-52e7-4678-82e6-ce2e7b88c966" />
+
+### Deploy via GPO for Auto-Enrollment
+
+##### The most effective way for auto enrollment is using our good friend, Group Policy. Create a new Group Policy named “Champ Lab Users” at the Domain level (affecting everyone and everything w/in the Domain). Navigate to user > policies > windows settings > security settings > public key policies to enable client auto enrollment and selecting every setting.
+
+##### And now, the moment of truth … logon wks01 and running Powershell as Admin, trigger AD GPO updates via “gpupdate /force”. 
+
+##### First, display the results of the active group policies on wks to confirm the new GPO is applied.
+
+1. Create the GPO
+* On mgmt01 → Server Manager → Tools → Group Policy Management
+* Expand the domain -- **daniel.local**
+* Right-click the domain → Create a GPO in this domain, and Link it here...:
+<img width="831" height="291" alt="image" src="https://github.com/user-attachments/assets/0bf9a3cd-7e13-43b0-860d-d251cc7d143c" />
+
+* Name it: Champ Lab Users
+* Looks like:
+<img width="426" height="198" alt="image" src="https://github.com/user-attachments/assets/61c90fb7-ff02-4d18-915c-7800dec48ebd" />
+
+2. Click Link Group Policy Objects
+* Right click Champ Lab Users → Edit:
+<img width="613" height="210" alt="image" src="https://github.com/user-attachments/assets/2eb005ec-9876-4460-90a9-bc1639387f3c" />
+
+3. Configure Auto-Enrollment
+* Navigate to:
+* User Configuration → Policies → Windows Settings → Security Settings → Public Key Policies
+* Open Certificate Services Client - Auto-Enrollment
+* Set Configuration Model: to Enabled
+* Check: Renew expired certificates, update pending certificates, and remove revoked certificates
+* Check: Update certificates that use certificate templates
+* Looks like:
+<img width="443" height="555" alt="image" src="https://github.com/user-attachments/assets/358ef1f0-7634-4500-8940-97ceea6841f9" />
+
+* Click Apply, then OK
+* Close the GPO Editor
+
+### Verify on the Workstation (wks01)
+1. Naviagte to wks01 vm 
+2. Login in using- Username: **daniel.scott-adm**
+3. Open Windows Powershell as Administrator
+4. Type:
+* gpupdate /force
+* gpresult /r
+5. Looks like:
+<img width="758" height="565" alt="image" src="https://github.com/user-attachments/assets/174306be-34b1-489c-ac40-3f704c766847" />
+
+#### Lastly, let’s find the newly auto-enrolled cert by adding the Certificate Snap-in via Microsoft Management Console (mmc).
+
+### Verify the Auto-Enrolled Certificate
+1. On wks01
+* Windows search → type **mmc**
+* File → Add/Remove Snap-in...
+* Select Certificates → Add → choose My user account → Finish → OK
+* Looks like:
+<img width="1051" height="603" alt="image" src="https://github.com/user-attachments/assets/87dc14ad-332f-4341-8dd5-d484177a30ec" />
+
+2. 
