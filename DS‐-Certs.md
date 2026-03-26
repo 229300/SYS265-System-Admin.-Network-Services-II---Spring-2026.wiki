@@ -182,3 +182,59 @@ Type:
 <img width="609" height="222" alt="image" src="https://github.com/user-attachments/assets/8e355a27-e1a7-4bca-bd07-0c09967f040a" />
 
 ### Verify the Sub-CA Certificate
+1. Right click MGMT01-DANIEL and select Certificate Authority:
+<img width="1416" height="892" alt="image" src="https://github.com/user-attachments/assets/5bd4b099-4429-44f1-9339-b01d52beebde" />
+
+2. Certsrv looks a bit different this time -- Now it's my Sub-CA:
+<img width="669" height="211" alt="image" src="https://github.com/user-attachments/assets/dfc84b4e-c899-4061-a05c-cde6267802cb" />
+
+3. Inside Certsrv:
+* Right-click the new Sub-CA → Properties
+* Select Certificate #0 → View Certificate
+4. Notice:
+* Issued to: Daniel's Issuing CA
+* Issued by: Daniel's Root CA ← (signed by the Root CA, NOT self-signed this time!)
+* Looks like:
+<img width="447" height="571" alt="image" src="https://github.com/user-attachments/assets/c51ed2c5-80c0-40a2-9ebd-37bce0194f0b" />
+
+5. View from AD01-DANIEL Certificate Authority:
+<img width="835" height="295" alt="image" src="https://github.com/user-attachments/assets/4e0a0295-01ca-436d-b4e4-e90cfe60db42" />
+
+### Configuring Certs
+##### On the Sub-CA, you are going to create a custom cert from a cert template to set it up for auto enrollment. Opening its CA console, right-click Cert Templates to manage them. Yes … There are plenty of Cert Templates to choose from. 
+
+##### Instead of modifying an existing Cert Temp, you are going to duplicate one. Duplicating the User Template, name the new template “Champ Lab User”, and edit to add the extension for Smart Card Logon. Since we do not have email in our infra, remove email references from “Champ Lab User”’s Subject Name. Before closing the Cert Template Console, modify the template’s Security to allow Authenticated Users Read + Enroll + Autoenroll permissions
+
+1. Right click MGMT01-DANIEL and select Certificate Authority
+* Expand my Sub-CA (Daniel's Issuing CA)
+* Right-click Certificate Templates → Manage
+#### The Certificate Templates Console opens showing all available templates
+
+2. Duplicate the User Template
+* Locate the **User** template
+* Right-click **User** → Duplicate Template
+#### A new properties window opens for the duplicated template
+
+3. Configure the New Template
+* In General Tab:
+* Template display name: **Champ Lab User** -- (The template name will auto-fill as ChampLabUser)
+
+4. In Extensions Tab:
+* Select Application Policies → click Edit...
+* Click Add... → select Smart Card Logon → OK:
+<img width="420" height="427" alt="image" src="https://github.com/user-attachments/assets/68648b61-52b8-4109-95d6-0b39a19318f8" />
+
+* Looks like:
+<img width="443" height="618" alt="image" src="https://github.com/user-attachments/assets/fd931908-0735-48e3-b8aa-bd0ada17d00e" />
+
+5. Navigate to Subject Name Tab:
+* Remove email references
+* Uncheck ☐ Include e-mail name in subject name
+* Uncheck ☐ E-mail name
+* Apply
+* Looks like:
+<img width="443" height="619" alt="image" src="https://github.com/user-attachments/assets/6045ad84-b554-4d8e-8c9c-82add7735596" />
+
+6. Navigate to Security Tab:
+* Select Authenticated Users
+* Allow: **Read, Enroll, Autoenroll**
