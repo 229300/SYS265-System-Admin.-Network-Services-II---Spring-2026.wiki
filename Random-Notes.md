@@ -4,3 +4,6 @@
 * cat /etc/os-release
 
 3. 
+<img width="1371" height="450" alt="image" src="https://github.com/user-attachments/assets/59cddbc0-2234-4542-9564-9f60c5c7f818" />
+
+4. 
