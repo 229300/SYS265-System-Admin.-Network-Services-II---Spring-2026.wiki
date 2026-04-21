@@ -43,8 +43,9 @@
 
 ### Testing:
 1. From wks01, open Remote Desktop Connection to connect to wks02-groupB
-2. Credentials page select more choices -> Use a different account:
-* Type: wks02-groupB\final-adm
+2. Type this:
+<img width="450" height="537" alt="image" src="https://github.com/user-attachments/assets/8b313efa-fe39-4d52-93b9-63ff9a8d3f5b" />
+
 
 
 # move everyhting below this point above testing
@@ -67,6 +68,7 @@
 2. Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 3. Get-NetFirewallRule -DisplayGroup "Remote Desktop" | Select DisplayName, Enabled
 4. Looks like:
+<img width="1082" height="565" alt="image" src="https://github.com/user-attachments/assets/e4d2f467-b062-4034-a31d-e78b2a139362" />
 
 
 
