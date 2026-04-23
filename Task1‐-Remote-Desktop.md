@@ -11,12 +11,20 @@
 3. Navigate to and **enable** Allow users to connect remotely by using Remote Desktop Services:
 * Computer Configuration \ Policies \ Administrative Templates \ Windows Components \ Remote Desktop Services \ Remote Desktop Session Host \ Connections
 * Looks like: <img width="758" height="703" alt="image" src="https://github.com/user-attachments/assets/a136c8c9-63f5-4429-a5bd-514a26bdd2e1" />
+
 * Full screen: 
 <img width="1172" height="415" alt="image" src="https://github.com/user-attachments/assets/951b5372-c972-4060-8fbe-2d744e957ec7" />
-4. Navigate to and **enable** Require user authentication for remote connections by using Network Level Authentication:
+
+4. Navigate to and **Disable** Require user authentication for remote connections by using Network Level Authentication:
+
 * Computer Configuration \ Administrative Templates \ Windows Components \ Remote Desktop Services \ Remote Desktop Session Host \ Security
-* Looks like:
-<img width="760" height="704" alt="image" src="https://github.com/user-attachments/assets/cb2667c2-e7f8-4bae-a025-4986484aadc2" />
+
+* Looks like:<img width="761" height="420" alt="image" src="https://github.com/user-attachments/assets/dee6cf98-6242-4354-969b-2af63fe31bb7" />
+5. Navigate to and **Enable** Require use of specific security layer for remote (RDP) connections:
+* Looks like:<img width="732" height="399" alt="image" src="https://github.com/user-attachments/assets/6d251a1d-284e-4373-b6c5-5ca78698fbae" />
+
+* Full screen:<img width="1190" height="390" alt="image" src="https://github.com/user-attachments/assets/50c3cda9-55b5-482f-9dd2-d46be96b19cf" />
+
 
 ### Opening the Firewall for Remote Desktop
 1. Edit the Inbound Firewall rules:
@@ -44,32 +52,6 @@
 ### Testing:
 1. From wks01, open Remote Desktop Connection to connect to wks02-groupB
 2. Type this:
-<img width="450" height="537" alt="image" src="https://github.com/user-attachments/assets/8b313efa-fe39-4d52-93b9-63ff9a8d3f5b" />
+<img width="448" height="269" alt="image" src="https://github.com/user-attachments/assets/3397847e-8ec7-4459-96ed-3ced53732290" />
 
-
-
-# move everyhting below this point above testing
-
-### Enable the firewall rules manually on wks02
-1. Open PowerShell as an Administrator
-2. Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
-3. Get-NetFirewallRule -DisplayGroup "Remote Desktop" | Select DisplayName, Enabled
-4. Looks like:
-<img width="942" height="425" alt="image" src="https://github.com/user-attachments/assets/39c7a918-5848-482b-aadf-e79b0e5abccb" />
-
-5. Verify my GPO name is present:
-* gpresult /r /scope:computer
-* Looks like:
-<img width="672" height="260" alt="image" src="https://github.com/user-attachments/assets/0070f232-c6b3-4ab5-90bc-8f68da6d5e12" />
-
-
-### Enable the firewall rules manually on wks01
-1. Open PowerShell as an Administrator
-2. Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
-3. Get-NetFirewallRule -DisplayGroup "Remote Desktop" | Select DisplayName, Enabled
-4. Looks like:
-<img width="1082" height="565" alt="image" src="https://github.com/user-attachments/assets/e4d2f467-b062-4034-a31d-e78b2a139362" />
-
-
-
-
+3. Proof:<img width="1417" height="889" alt="image" src="https://github.com/user-attachments/assets/ff7f3219-2d29-43fe-9357-0380af5d9d9f" />
