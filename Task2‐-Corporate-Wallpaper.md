@@ -82,6 +82,7 @@
 
 
 # I encountered an issue when testing
+# Time to troubleshoot!
 # So let's Verify the GPO update
 1. The wallpaper wasn't appearing on any of the boxes
 2. I did my tests on wks02.
@@ -103,7 +104,7 @@ gpresult /r /scope:user
 #### GPOs were not applied because they were filtered out
 #### Filtering: Denied (Security)
 
-7. This was my solution:
+# 7. This was my solution:
 * Back in Group Policy Management:
 * Select Corporate-Wallpaper
 * In the Delegation tab click Advanced…
