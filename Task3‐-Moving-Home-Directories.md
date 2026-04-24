@@ -128,4 +128,4 @@ Test:
 3. test-from-wks02.txt appears on wks01's Desktop = Task complete
 
 Proof:
-<img width="2599" height="1626" alt="image" src="https://github.com/user-attachments/assets/de94ee4a-b47b-4914-a607-1a6c4b00e18d" />
+<img width="2600" height="1626" alt="image" src="https://github.com/user-attachments/assets/4312ca83-69aa-46be-954d-ca06e3f9cacf" />
