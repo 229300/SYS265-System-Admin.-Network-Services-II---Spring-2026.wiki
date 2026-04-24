@@ -94,3 +94,38 @@ Looks like:
 <img width="2567" height="641" alt="image" src="https://github.com/user-attachments/assets/a40f786f-78b1-44cf-9d0d-83aa456ec789" />
 
 
+Create the user's home folder on mgmt01
+
+Script:
+<img width="1003" height="156" alt="image" src="https://github.com/user-attachments/assets/4c765f58-f1c7-4038-acab-195177333486" />
+
+
+Output:
+<img width="1082" height="517" alt="image" src="https://github.com/user-attachments/assets/c850ae69-9aa0-493f-b909-171a4430e825" />
+
+
+gpupdate /force on wks01 and wks02
+
+log back out & log back in
+
+verify on wks02 via non-Administrator PowerShell
+
+Command:
+````
+Get-PSDrive H
+````
+
+<img width="1221" height="229" alt="image" src="https://github.com/user-attachments/assets/e83bf447-940d-41d2-8fef-a15368344a20" />
+
+Alternate view via File Explorer:
+<img width="775" height="619" alt="image" src="https://github.com/user-attachments/assets/d1056991-3ec1-4021-8bdc-25812626ff4d" />
+
+Test:
+<img width="2592" height="1528" alt="image" src="https://github.com/user-attachments/assets/463f4a1b-564e-47fc-85ae-544033ef6ba8" />
+
+1. Sign out of wks02
+2. RDP into wks01 as final-adm
+3. test-from-wks02.txt appears on wks01's Desktop = Task complete
+
+Proof:
+<img width="2599" height="1626" alt="image" src="https://github.com/user-attachments/assets/de94ee4a-b47b-4914-a607-1a6c4b00e18d" />
