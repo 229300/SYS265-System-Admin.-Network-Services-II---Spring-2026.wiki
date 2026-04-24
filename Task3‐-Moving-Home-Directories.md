@@ -171,7 +171,7 @@ Get-PSDrive H
 
 5. Sign out of wks02
 6. RDP into wks01 as final-adm
-7. test-from-wks02.txt appears on wks01's Desktop = **Task complete**
+7. **test-from-wks02.txt** appears on wks01's Desktop = **Task complete**
 
 8. Proof:
 <img width="2600" height="1626" alt="image" src="https://github.com/user-attachments/assets/4312ca83-69aa-46be-954d-ca06e3f9cacf" />
