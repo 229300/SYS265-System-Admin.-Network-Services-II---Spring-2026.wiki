@@ -106,12 +106,7 @@ gpresult /r /scope:user
 7. This was my solution:
 * Back in Group Policy Management:
 * Select Corporate-Wallpaper
-*
-*
-*
-* 
 * In the Delegation tab click Advanced…
-*
 * Click Authenticated Users then check **Read** and **Apply Group Policy**
 <img width="400" height="491" alt="image" src="https://github.com/user-attachments/assets/4d258f14-b485-4ecc-8d62-a9bb6688b67d" />
 
